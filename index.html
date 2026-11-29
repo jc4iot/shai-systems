@@ -50,10 +50,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Critical image -->
-  <link rel="preload" as="image" href="images/hero-lifestyle.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-lifestyle.webp" fetchpriority="high" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261106c" />
+  <link rel="stylesheet" href="style.css?v=20261129a" />
 
   <!-- Verified organization data only; no unverified address, hours or ratings -->
   <script type="application/ld+json">
@@ -98,6 +98,7 @@
 
   <!-- Google Tag Manager - הכנס את קוד ה-GTM שלך כאן -->
   <!-- <script>...</script> -->
+  <script defer src="/contact-events.js?v=20261129a"></script>
 </head>
 <body dir="rtl" class="lang-he">
 
@@ -297,9 +298,9 @@
       </div>
       <div>
         <p class="body-lg"
-           data-he="אנחנו מבוססים בצור הדסה ופועלים בעיקר באזור ירושלים, בית שמש וגוש עציון. פרויקטים בשפלה ובאזורים נוספים נבדקים לפי היקף העבודה והזמינות."
-           data-en="We are based in Tzur Hadassah and work mainly in Jerusalem, Beit Shemesh and Gush Etzion. Projects in other areas are considered based on scope and availability.">
-          אנחנו מבוססים בצור הדסה ופועלים בעיקר באזור ירושלים, בית שמש וגוש עציון. פרויקטים בשפלה ובאזורים נוספים נבדקים לפי היקף העבודה והזמינות.
+           data-he="אנחנו מבוססים בצור הדסה ופועלים בעיקר באזור ירושלים, בית שמש וגוש עציון. לפרויקטים ביישובים נוספים ביהודה ושומרון, בשפלה ובאזורים אחרים, ספרו לנו היכן מתבצעת העבודה ונבדוק זמינות לפי היקף הפרויקט."
+           data-en="We are based in Tzur Hadassah and work mainly in Jerusalem, Beit Shemesh and Gush Etzion. For projects elsewhere in Judea and Samaria, the Shfela or other areas, send the location and scope so we can confirm availability.">
+          אנחנו מבוססים בצור הדסה ופועלים בעיקר באזור ירושלים, בית שמש וגוש עציון. לפרויקטים ביישובים נוספים ביהודה ושומרון, בשפלה ובאזורים אחרים, ספרו לנו היכן מתבצעת העבודה ונבדוק זמינות לפי היקף הפרויקט.
         </p>
         <ul class="area-chips" aria-label="אזורי שירות">
           <li>ירושלים</li><li>בית שמש</li><li>גוש עציון</li><li>אזורים נוספים לפי פרויקט</li>
@@ -663,6 +664,7 @@
               </div>
               <span class="form__error" id="privacy-error" role="alert" style="display:none"></span>
 
+              <p id="form-delivery-status" role="status"></p>
               <button type="submit" class="btn btn--dark btn--full btn--submit"
                       id="submit-btn"
                       data-cta="form_submit" data-cta-location="contact_form"
@@ -883,7 +885,7 @@
   </div>
 </div>
 
-<script src="script.js?v=20261106c" defer></script>
+<script src="script.js?v=20261129a" defer></script>
 
 </body>
 </html>

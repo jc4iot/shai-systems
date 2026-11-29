@@ -59,11 +59,10 @@ const DL = {
     this.push('form_start', { form_name: 'lead_form' });
   },
 
-  formFieldComplete(fieldName, fieldValue) {
+  formFieldComplete(fieldName) {
     this.push('form_field_complete', {
       form_name:   'lead_form',
       field_name:  fieldName,
-      field_value: DL._mask(fieldName, fieldValue),
     });
   },
 
@@ -140,20 +139,6 @@ const DL = {
     this.push('a11y_action', { action_type: actionType });
   },
 
-  // ── Privacy helpers ──
-  _mask(fieldName, value) {
-    if (!value) return '';
-    const name = fieldName.toLowerCase();
-    if (name.includes('phone') || name.includes('טלפון')) {
-      return value.replace(/\d(?=\d{3})/g, '*');          // ***-***-815
-    }
-    if (name.includes('email') || name.includes('מייל') || name.includes('אימייל')) {
-      const [user, domain] = value.split('@');
-      if (!domain) return '***';
-      return `${user[0] || ''}***@${domain}`;              // j***@gmail.com
-    }
-    return value;
-  },
 };
 
 /* ================================================================
@@ -507,7 +492,7 @@ const Form = {
       field.addEventListener('blur', () => {
         this._validateField(key);
         if (field.value.trim()) {
-          DL.formFieldComplete(key, field.value);
+          DL.formFieldComplete(key);
         }
       });
       // Save to localStorage on input
@@ -525,7 +510,6 @@ const Form = {
     fname:   v => v.trim().length >= 2,
     phone:   v => /^[\d\s\-\+\(\)]{7,}$/.test(v.trim()),
     email:   v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),  // optional
-    service: v => v !== '',
     privacy: v => v,
   },
 
@@ -534,14 +518,12 @@ const Form = {
       fname:   'יש להזין שם (לפחות 2 תווים)',
       phone:   'יש להזין מספר טלפון תקין',
       email:   'כתובת אימייל לא תקינה',
-      service: 'יש לבחור סוג שירות',
       privacy: 'יש לאשר את מדיניות הפרטיות',
     },
     en: {
       fname:   'Please enter your name (at least 2 characters)',
       phone:   'Please enter a valid phone number',
       email:   'Please enter a valid email address',
-      service: 'Please select a service type',
       privacy: 'Please accept the privacy policy',
     },
   },
@@ -603,6 +585,8 @@ const Form = {
   // ── Submit ──
   async _onSubmit(e) {
     e.preventDefault();
+    if (this.formEl.querySelector('[type="submit"]').disabled) return;
+    document.getElementById('form-delivery-status').textContent = '';
     DL.formSubmitAttempt();
 
     if (!this._validateAll()) return;
@@ -643,6 +627,7 @@ const Form = {
     const hasEmail    = !!this.fields.email?.value;
     const hasMessage  = !!this.fields.message?.value;
     DL.generateLead(serviceType, hasEmail, hasMessage);
+    window.gtag?.('event', 'generate_lead', { contact_method: 'form', page_lang: state.lang });
 
     // Clear localStorage
     this._clearStorage();
@@ -656,7 +641,7 @@ const Form = {
 
   _onError(errorMsg, formData) {
     // Fallback: open mailto
-    const fname   = formData.get('שם פרטי') || formData.get('Full Name') || '';
+    const fname   = formData.get('שם') || formData.get('Full Name') || '';
     const phone   = formData.get('טלפון')   || formData.get('Phone')     || '';
     const service = formData.get('סוג שירות') || formData.get('Service') || '';
     const body    = encodeURIComponent(
@@ -665,8 +650,9 @@ const Form = {
     window.location.href =
       `mailto:${CONFIG.emailFallback}?subject=ליד חדש מהאתר / New Lead&body=${body}`;
 
-    // Still show success UI (the mailto opened)
-    this._onSuccess();
+    document.getElementById('form-delivery-status').textContent = state.lang === 'he'
+      ? 'הטופס לא נשלח. אפשר לשלוח את טיוטת המייל שנפתחה, לנסות שוב או להתקשר.'
+      : 'Your form was not sent. Send the email draft, try again or call us.';
   },
 
   // ── localStorage persistence ──

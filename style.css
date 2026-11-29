@@ -886,6 +886,7 @@ body.lang-en .faq-item__q { text-align: left; }
   margin-bottom: var(--sp-2);
 }
 .service-copy p { color: var(--cream-soft); }
+.service-copy p a { text-decoration: underline; text-underline-offset: .15em; }
 .service-copy p + p { margin-top: var(--sp-4); }
 .feature-grid {
   display: grid;
@@ -1004,6 +1005,7 @@ body.lang-en .faq-item__q { text-align: left; }
 }
 
 .form { display: flex; flex-direction: column; }
+.form[hidden] { display: none; }
 
 .form__microtrust {
   font-size: var(--text-xs);
@@ -1406,7 +1408,7 @@ body.lang-en .contact-method:hover .contact-method__arrow {
     linear-gradient(to right, rgba(16,17,20,.55) 0%, rgba(16,17,20,.80) 45%, rgba(16,17,20,.94) 100%),
     linear-gradient(to top, rgba(16,17,20,.85), rgba(16,17,20,0) 55%),
     radial-gradient(ellipse 70% 55% at 85% 15%, rgba(158,138,99,.16), transparent 60%),
-    url('images/hero-lifestyle.jpg') center/cover no-repeat,
+    url('images/hero-lifestyle.webp') center/cover no-repeat,
     var(--bg);
 }
 body.lang-en #hero {
@@ -1414,7 +1416,7 @@ body.lang-en #hero {
     linear-gradient(to left, rgba(16,17,20,.55) 0%, rgba(16,17,20,.80) 45%, rgba(16,17,20,.94) 100%),
     linear-gradient(to top, rgba(16,17,20,.85), rgba(16,17,20,0) 55%),
     radial-gradient(ellipse 70% 55% at 15% 15%, rgba(158,138,99,.16), transparent 60%),
-    url('images/hero-lifestyle.jpg') center/cover no-repeat,
+    url('images/hero-lifestyle.webp') center/cover no-repeat,
     var(--bg);
 }
 .hero__inner {
