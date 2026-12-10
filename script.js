@@ -296,6 +296,11 @@ const Lang = {
         el.textContent = val;
       }
     });
+
+    document.querySelectorAll('[data-aria-he][data-aria-en]').forEach(el => {
+      const label = el.getAttribute(`data-aria-${lang}`);
+      if (label !== null) el.setAttribute('aria-label', label);
+    });
   },
 };
 
@@ -515,16 +520,16 @@ const Form = {
 
   _errorMessages: {
     he: {
-      fname:   'יש להזין שם (לפחות 2 תווים)',
-      phone:   'יש להזין מספר טלפון תקין',
-      email:   'כתובת אימייל לא תקינה',
-      privacy: 'יש לאשר את מדיניות הפרטיות',
+      fname:   'השם קצר מדי. הזינו לפחות 2 תווים.',
+      phone:   'מספר הטלפון לא תקין. בדקו את הספרות ונסו שוב.',
+      email:   'כתובת האימייל לא תקינה. בדקו אותה ונסו שוב.',
+      privacy: 'כדי לשלוח את הטופס, אשרו את מדיניות הפרטיות.',
     },
     en: {
-      fname:   'Please enter your name (at least 2 characters)',
-      phone:   'Please enter a valid phone number',
-      email:   'Please enter a valid email address',
-      privacy: 'Please accept the privacy policy',
+      fname:   'The name is too short. Enter at least 2 characters.',
+      phone:   'The phone number is not valid. Check the digits and try again.',
+      email:   'The email address is not valid. Check it and try again.',
+      privacy: 'Accept the privacy policy to send the form.',
     },
   },
 
@@ -570,7 +575,7 @@ const Form = {
     field?.classList.toggle('has-error', !checked);
     if (errEl) {
       errEl.textContent = !checked
-        ? (state.lang === 'he' ? 'יש לבחור לפחות אמצעי חזרה אחד' : 'Please select at least one contact method')
+        ? (state.lang === 'he' ? 'לא נבחר אמצעי קשר. בחרו לפחות אפשרות אחת.' : 'No contact method is selected. Choose at least one option.')
         : '';
     }
     return checked;
@@ -651,8 +656,8 @@ const Form = {
       `mailto:${CONFIG.emailFallback}?subject=ליד חדש מהאתר / New Lead&body=${body}`;
 
     document.getElementById('form-delivery-status').textContent = state.lang === 'he'
-      ? 'הטופס לא נשלח. אפשר לשלוח את טיוטת המייל שנפתחה, לנסות שוב או להתקשר.'
-      : 'Your form was not sent. Send the email draft, try again or call us.';
+      ? 'הטופס לא נשלח. אפשר לשלוח את טיוטת המייל שנפתחה, לנסות שוב או להתקשר אלינו.'
+      : 'The form was not sent. Send the email draft, try again or call us.';
   },
 
   // ── localStorage persistence ──

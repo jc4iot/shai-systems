@@ -958,6 +958,8 @@ body.lang-en .faq-item__q { text-align: left; }
   gap: var(--sp-6);
 }
 .service-footer__contact { display: flex; flex-wrap: wrap; gap: var(--sp-5); color: var(--cream-soft); }
+.service-footer__contact a[href^="tel:"],
+.service-sidebar__links a[href^="tel:"] { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .service-footer__contact a:hover { color: var(--gold-lt); }
 .service-sticky {
   position: fixed;

@@ -23,7 +23,7 @@ if (englishForm) {
     event.preventDefault();
     if (submit.disabled) return;
     submit.disabled = true;
-    status.textContent = 'Sending…';
+    status.textContent = 'Sending your details…';
     try {
       const response = await fetch(englishForm.action, {
         method: 'POST',
@@ -32,12 +32,12 @@ if (englishForm) {
       });
       if (!response.ok) throw new Error('Submission failed');
     } catch {
-      status.textContent = 'Your message could not be sent. Please try again, call us or send a WhatsApp message.';
+      status.textContent = 'Your details were not sent. Try again, call us or open WhatsApp.';
       submit.disabled = false;
       return;
     }
     englishForm.hidden = true;
-    status.textContent = 'Thank you. We received your project details and will be in touch.';
+    status.textContent = 'Details sent. We will contact you as soon as possible.';
     window.gtag?.('event', 'generate_lead', { contact_method: 'form', page_lang: 'en' });
   });
 }
