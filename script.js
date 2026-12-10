@@ -591,7 +591,8 @@ const Form = {
   async _onSubmit(e) {
     e.preventDefault();
     if (this.formEl.querySelector('[type="submit"]').disabled) return;
-    document.getElementById('form-delivery-status').textContent = '';
+    const deliveryStatus = document.getElementById('form-delivery-status');
+    deliveryStatus.textContent = '';
     DL.formSubmitAttempt();
 
     if (!this._validateAll()) return;
@@ -599,6 +600,10 @@ const Form = {
     const btn = this.formEl.querySelector('.btn--submit');
     btn?.classList.add('is-loading');
     if (btn) btn.disabled = true;
+    this.formEl.setAttribute('aria-busy', 'true');
+    deliveryStatus.textContent = state.lang === 'he'
+      ? 'שולחים את הפרטים…'
+      : 'Sending your details…';
 
     const formData = new FormData(this.formEl);
     const url      = `https://formspree.io/f/${CONFIG.formspreeId}`;
@@ -622,6 +627,7 @@ const Form = {
     } finally {
       btn?.classList.remove('is-loading');
       if (btn) btn.disabled = false;
+      this.formEl.removeAttribute('aria-busy');
     }
   },
 
@@ -638,6 +644,7 @@ const Form = {
     this._clearStorage();
 
     // Show success state
+    document.getElementById('form-delivery-status').textContent = '';
     document.getElementById('form-fields')?.style.setProperty('display', 'none');
     document.getElementById('form-success')?.classList.add('is-visible');
 

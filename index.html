@@ -53,46 +53,81 @@
   <link rel="preload" as="image" href="images/hero-lifestyle.webp" fetchpriority="high" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261210a" />
+  <link rel="stylesheet" href="style.css?v=20261210b" />
 
-  <!-- Verified organization data only; no unverified address, hours or ratings -->
+  <!-- Verified entities only; no unverified address, hours, profiles or ratings -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://shai-systems.com/#organization",
-    "name": "שי מערכות חכמות",
-    "alternateName": "Shai Smart Systems",
-    "description": "תכנון והתקנת מצלמות אבטחה, מערכות בית חכם, אזעקות, אינטרקום, תקשורת ואודיו לבתים ולעסקים.",
-    "url": "https://shai-systems.com/",
-    "logo": "https://shai-systems.com/images/logo.svg",
-    "image": "https://shai-systems.com/images/hero-lifestyle.jpg",
-    "telephone": "+972-54-901-9815",
-    "email": "shaisystems5@gmail.com",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+972-54-901-9815",
-      "email": "shaisystems5@gmail.com",
-      "contactType": "customer service",
-      "availableLanguage": ["he", "en"]
-    },
-    "areaServed": [
-      {"@type": "City", "name": "ירושלים"},
-      {"@type": "City", "name": "בית שמש"},
-      {"@type": "AdministrativeArea", "name": "גוש עציון"}
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי מערכות חכמות",
-      "itemListElement": [
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"התקנת מצלמות אבטחה","url":"https://shai-systems.com/security-cameras/"}},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"התקנת מערכות אזעקה","url":"https://shai-systems.com/alarm-systems/"}},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"תכנון והתקנת בית חכם","url":"https://shai-systems.com/smart-home/"}},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"תקשורת ורשת"}},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"התקנת אינטרקום ובקרת כניסה","url":"https://shai-systems.com/intercom/"}},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"מערכות אודיו"}}
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://shai-systems.com/#organization",
+        "name": "שי מערכות חכמות",
+        "alternateName": "Shai Smart Systems",
+        "description": "תכנון והתקנת מצלמות אבטחה, מערכות בית חכם, אזעקות, אינטרקום, תקשורת ואודיו לבתים ולעסקים.",
+        "url": "https://shai-systems.com/",
+        "logo": "https://shai-systems.com/images/logo.svg",
+        "image": {"@id": "https://shai-systems.com/#primaryimage"},
+        "telephone": "+972-54-901-9815",
+        "email": "shaisystems5@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+972-54-901-9815",
+          "email": "shaisystems5@gmail.com",
+          "contactType": "customer service",
+          "availableLanguage": ["he", "en"]
+        },
+        "areaServed": [
+          {"@type": "City", "name": "ירושלים"},
+          {"@type": "City", "name": "בית שמש"},
+          {"@type": "AdministrativeArea", "name": "גוש עציון"}
+        ],
+        "hasOfferCatalog": {"@id": "https://shai-systems.com/#offer-catalog"}
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://shai-systems.com/#website",
+        "url": "https://shai-systems.com/",
+        "name": "שי מערכות חכמות",
+        "alternateName": "Shai Smart Systems",
+        "publisher": {"@id": "https://shai-systems.com/#organization"},
+        "inLanguage": ["he-IL", "en"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://shai-systems.com/#webpage",
+        "url": "https://shai-systems.com/",
+        "name": "מצלמות אבטחה ובית חכם בירושלים | שי מערכות חכמות",
+        "description": "תכנון והתקנת מצלמות אבטחה, בית חכם, אזעקות, אינטרקום ואודיו באזור ירושלים והסביבה. פרויקטים באזורים נוספים לפי היקף וזמינות.",
+        "inLanguage": "he-IL",
+        "isPartOf": {"@id": "https://shai-systems.com/#website"},
+        "about": {"@id": "https://shai-systems.com/#organization"},
+        "primaryImageOfPage": {"@id": "https://shai-systems.com/#primaryimage"}
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://shai-systems.com/#primaryimage",
+        "url": "https://shai-systems.com/images/hero-lifestyle.jpg",
+        "contentUrl": "https://shai-systems.com/images/hero-lifestyle.jpg",
+        "caption": "בית מודרני עם מערכות חכמות משולבות",
+        "creator": {"@id": "https://shai-systems.com/#organization"},
+        "representativeOfPage": true
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": "https://shai-systems.com/#offer-catalog",
+        "name": "שירותי מערכות חכמות",
+        "itemListElement": [
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/security-cameras/#service","name":"התקנת מצלמות אבטחה","url":"https://shai-systems.com/security-cameras/"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/alarm-systems/#service","name":"התקנת מערכות אזעקה","url":"https://shai-systems.com/alarm-systems/"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/smart-home/#service","name":"תכנון והתקנת בית חכם","url":"https://shai-systems.com/smart-home/"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/#network-service","name":"תקשורת ורשת"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/intercom/#service","name":"התקנת אינטרקום ובקרת כניסה","url":"https://shai-systems.com/intercom/"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/#audio-service","name":"מערכות אודיו"}}
+        ]
+      }
+    ]
   }
   </script>
 
@@ -182,7 +217,7 @@
                 data-en="Security cameras · Alarms · Smart home · Intercom">מצלמות אבטחה · אזעקות · בית חכם · אינטרקום</span>
           <h1 class="heading-xl" id="hero-title">
             <span data-he="מערכות אבטחה ובית חכם" data-en="Security &amp; smart home systems">מערכות אבטחה ובית חכם</span>
-            <strong data-he="בירושלים והסביבה." data-en="in Jerusalem and the Area.">בירושלים והסביבה.</strong>
+            <strong data-he="בירושלים והסביבה." data-en="in Jerusalem and the surrounding area.">בירושלים והסביבה.</strong>
           </h1>
           <p class="body-lg" style="max-width:480px;margin-top:20px"
              data-he="מתכננים ומתקינים מערכות אבטחה, בית חכם ואודיו לבתים ולעסקים, מבדיקת התשתית ועד להגדרת המערכת ולהדרכה על השימוש."
@@ -191,8 +226,8 @@
           </p>
           <div class="hero__actions">
             <a href="#contact" class="btn btn--dark"
-               data-he="תאמו שיחת ייעוץ" data-en="Schedule a consultation"
-               data-cta="hero_visit" data-cta-location="hero">תאמו שיחת ייעוץ</a>
+               data-he="ספרו לנו על הפרויקט" data-en="Tell us about your project"
+               data-cta="hero_visit" data-cta-location="hero">ספרו לנו על הפרויקט</a>
             <a href="tel:0549019815" class="btn btn--outline"
                data-tel data-tel-location="hero" aria-label="התקשרו לשי מערכות חכמות"
                data-aria-he="התקשרו לשי מערכות חכמות" data-aria-en="Call Shai Smart Systems">
@@ -297,7 +332,7 @@
       <div>
         <p class="body-lg"
            data-he="אנחנו מצור הדסה ועובדים בעיקר בירושלים, בבית שמש ובגוש עציון, אבל מגיעים כמעט לכל הארץ, תלוי בפרויקט."
-           data-en="We are from Tzur Hadassah and work mainly in Jerusalem, Beit Shemesh and Gush Etzion, but travel to projects across most of Israel depending on the project.">
+           data-en="Based in Tzur Hadassah, we work mainly in Jerusalem, Beit Shemesh and Gush Etzion, and take on projects across most of Israel depending on the scope.">
           אנחנו מצור הדסה ועובדים בעיקר בירושלים, בבית שמש ובגוש עציון, אבל מגיעים כמעט לכל הארץ, תלוי בפרויקט.
         </p>
         <ul class="area-chips" aria-label="אזורי שירות">
@@ -487,7 +522,7 @@
             <span data-he="באילו אזורים ניתן לקבל שירות?" data-en="Which areas do you serve?">באילו אזורים ניתן לקבל שירות?</span>
             <span class="faq-item__icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-item__a" data-he="אנחנו מצור הדסה ועובדים בעיקר בירושלים, בבית שמש ובגוש עציון, אבל מגיעים כמעט לכל הארץ, תלוי בפרויקט." data-en="We are from Tzur Hadassah and work mainly in Jerusalem, Beit Shemesh and Gush Etzion, but travel to projects across most of Israel depending on the project.">אנחנו מצור הדסה ועובדים בעיקר בירושלים, בבית שמש ובגוש עציון, אבל מגיעים כמעט לכל הארץ, תלוי בפרויקט.</div>
+          <div class="faq-item__a" data-he="אנחנו מצור הדסה ועובדים בעיקר בירושלים, בבית שמש ובגוש עציון, אבל מגיעים כמעט לכל הארץ, תלוי בפרויקט." data-en="Based in Tzur Hadassah, we work mainly in Jerusalem, Beit Shemesh and Gush Etzion, and take on projects across most of Israel depending on the scope.">אנחנו מצור הדסה ועובדים בעיקר בירושלים, בבית שמש ובגוש עציון, אבל מגיעים כמעט לכל הארץ, תלוי בפרויקט.</div>
         </div>
 
         <div class="faq-item" role="listitem">
@@ -886,7 +921,7 @@
   </div>
 </div>
 
-<script src="script.js?v=20261210a" defer></script>
+<script src="script.js?v=20261210b" defer></script>
 
 </body>
 </html>

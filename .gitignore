@@ -1,6 +1,9 @@
 # Local Netlify folder
 .netlify
 
+# Local audit artifacts
+seo-audit-*/
+
 # OS
 .DS_Store
 Thumbs.db
