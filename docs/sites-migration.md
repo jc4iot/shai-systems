@@ -103,9 +103,9 @@ Historical leads remain in the existing Formspree account. Export them from the 
 
 ## Prepared custom domains
 
-Both domains are attached to the Sites project and are pending DNS validation. These values were returned by Sites on 2026-12-16.
+Both domains are attached to the Sites project. All four validation records below were added to the Netlify-managed DNS zone and verified against public DNS and the authoritative Netlify name servers on 2026-12-16. Sites now reports `provider_status: active` for both the apex and `www`; overall domain status remains `pending` and SSL remains `pending_validation` while the live A/CNAME traffic records still point to Netlify.
 
-Validation records to add while the existing A records continue serving Netlify:
+Validation records currently present while the existing traffic records continue serving Netlify:
 
 | Name | Type | Value |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ Validation records to add while the existing A records continue serving Netlify:
 | `_openai-site-verification.www.shai-systems.com` | TXT | `openai-site-verification=Vyx1RNaA5b0Usbg3-G8tpZoKZL6717H6J2eHBpHV4Qg` |
 | `_cf-custom-hostname.www.shai-systems.com` | TXT | `412405db-bf0f-47de-bf94-eca85e8ab630` |
 
-After Sites reports validation/SSL ready, the live cutover records are:
+The live cutover records required to route traffic to Sites and complete HTTPS provisioning are:
 
 | Name | Type | Value |
 | --- | --- | --- |
@@ -132,6 +132,8 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 - SEO comparison checks title, description, canonical, hreflang, JSON-LD, visible text and links for all ten Hebrew/English content routes.
 - Two marked test leads were stored in D1 (Hebrew and English). Negative tests returned 422 for invalid phone, a non-storing success for the honeypot and 403 for cross-origin submission.
 - A marked D1-to-Formspree test lead (`13c3fe35-5cc8-483f-b423-7831c00e0053`) was stored first and then updated to `notification_status=sent` with no notification error. The connected Gmail account is `yc250290@gmail.com`, not the configured destination `shaisystems5@gmail.com`, so inbox delivery still requires confirmation from the destination mailbox owner.
+- A direct marked submission to Formspree was accepted with HTTP 200, but delivery to `shaisystems5@gmail.com` has not been confirmed. Provider acceptance is not treated as proof of email delivery.
+- Direct pre-cutover HTTP requests to the Sites targets for both custom hosts return a redirect to the corresponding HTTPS URL. Direct TLS handshakes still fail while Sites reports `ssl_status: pending_validation`; the A/CNAME cutover and subsequent certificate issuance must be verified before declaring HTTPS ready.
 - Headless Chrome screenshots were captured for `/` and `/en/intercom/` at 1440x1200 and 390x844. Each Sites screenshot was byte-identical (matching SHA-256) to the corresponding live Netlify screenshot.
 - Search Console live inspection has not been performed because no Search Console connector/browser session was available. Direct crawlability checks cover robots, sitemap, status codes and production SEO tags.
 
@@ -140,9 +142,9 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 Do not change DNS until all of the following are true:
 
 1. A marked staging lead is stored and its Formspree-delivered email is confirmed received.
-3. Sites returns the exact custom-domain DNS records for both apex and `www`.
-4. The user approves one consolidated live-cutover request containing Sites DNS values and the rollback values above.
-5. The candidate commit and Sites version are recorded in the handoff.
+2. Sites returns the exact custom-domain DNS records for both apex and `www`.
+3. The user approves one consolidated live-cutover request containing Sites DNS values and the rollback values above.
+4. The candidate commit and Sites version are recorded in the handoff.
 
 After DNS change, verify the real domain is served by Sites, HTTPS is valid, the route/SEO comparison passes on the real domain, and a marked real-domain lead is both stored and delivered by email. Roll back immediately for a critical rendering, crawlability or lead-capture failure.
 
