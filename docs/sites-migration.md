@@ -17,7 +17,7 @@ Last updated: 2026-12-16 (Asia/Jerusalem)
 - Build: no compilation; Netlify publishes the repository root with `netlify deploy --prod --dir . --site aa3e14a2-026e-4089-aa2a-6f4fb2105e8e`.
 - Forms: Formspree form `mbdepngj` from both Hebrew and English forms.
 - Live CSS, JavaScript, sitemap and robots files were byte-identical to the baseline repository. Netlify rewrites `.html` links to pretty URLs in served HTML.
-- Netlify dependencies retained for rollback: security/cache headers, `www` redirect, `?lang=en` redirect, eight UTM redirects and Formspree delivery.
+- Netlify dependencies retained for rollback: security/cache headers, `www` redirect, `?lang=en` redirect, eight UTM redirects and the original Formspree delivery path.
 
 ### Public routes
 
@@ -95,9 +95,14 @@ Runtime key names (values are never committed):
 
 - `LEAD_HASH_SALT` (secret)
 - `LEADS_ADMIN_EMAILS`
-- `FORMSPREE_FORM_ID`
+- `LEAD_NOTIFICATION_WEBHOOK_URL`
+- `LEAD_NOTIFICATION_WEBHOOK_TOKEN` (secret)
 
-During the dual-run period, Formspree is used only as the notification transport after the D1 insert succeeds. Formspree is no longer the durable form endpoint or source of truth. A Formspree failure is recorded on the D1 row and does not lose or reject the stored lead.
+The Sites notification transport is a standalone Google Apps Script owned by `shaisystems5@gmail.com`. It uses the account's `MailApp` capability to send to the same Gmail address after the D1 insert succeeds. The endpoint is protected by a long random runtime-only token; no mail-domain DNS records and no third-party mail vendor are required. A relay or Gmail failure is recorded on the D1 row and does not lose or reject the stored lead.
+
+The Apps Script source and repeatable setup instructions are committed under `integrations/google-apps-script/`. Its deployment URL, shared token and script properties are runtime configuration and are never committed.
+
+Formspree is not part of the new Sites request path. It remains enabled and unchanged for the still-live Netlify copy and for rollback until the user separately approves retirement.
 
 Historical leads remain in the existing Formspree account. Export them from the Formspree submissions dashboard before that service is ever disconnected. The migration does not delete or move them automatically.
 
@@ -131,8 +136,8 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 - HTTP comparison covers all content routes, legacy `.html` routes, 404, sitemap, robots, PDF, language redirect and all UTM redirects.
 - SEO comparison checks title, description, canonical, hreflang, JSON-LD, visible text and links for all ten Hebrew/English content routes.
 - Two marked test leads were stored in D1 (Hebrew and English). Negative tests returned 422 for invalid phone, a non-storing success for the honeypot and 403 for cross-origin submission.
-- A marked D1-to-Formspree test lead (`13c3fe35-5cc8-483f-b423-7831c00e0053`) was stored first and then updated to `notification_status=sent` with no notification error. The connected Gmail account is `yc250290@gmail.com`, not the configured destination `shaisystems5@gmail.com`, so inbox delivery still requires confirmation from the destination mailbox owner.
-- A direct marked submission to Formspree was accepted with HTTP 200, but delivery to `shaisystems5@gmail.com` has not been confirmed. Provider acceptance is not treated as proof of email delivery.
+- Earlier marked Formspree experiments are retained in D1/audit history but are not accepted as proof for the replacement flow. The cutover gate requires a fresh marked D1-to-Apps-Script-to-Gmail test whose D1 row is `sent` and whose message is observed in `shaisystems5@gmail.com`.
+- 2026-12-16 notification work: the branch now sends only to the authenticated Apps Script webhook after the D1 insert. The script fixes the recipient in server code, and the Worker preserves a stored lead even if notification bookkeeping fails. Targeted tests (10/10) and the Sites build passed. The staging runtime previously tested was version 7; its mail path was still Formspree. The `FORMSPREE_FORM_ID` staging environment variable was removed. The Apps Script deployment, new Sites version, fresh marked D1 row and mailbox delivery remain unverified; this gate is open.
 - Direct pre-cutover HTTP requests to the Sites targets for both custom hosts return a redirect to the corresponding HTTPS URL. Direct TLS handshakes still fail while Sites reports `ssl_status: pending_validation`; the A/CNAME cutover and subsequent certificate issuance must be verified before declaring HTTPS ready.
 - Headless Chrome screenshots were captured for `/` and `/en/intercom/` at 1440x1200 and 390x844. Each Sites screenshot was byte-identical (matching SHA-256) to the corresponding live Netlify screenshot.
 - Search Console live inspection has not been performed because no Search Console connector/browser session was available. Direct crawlability checks cover robots, sitemap, status codes and production SEO tags.
@@ -141,7 +146,7 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 
 Do not change DNS until all of the following are true:
 
-1. A marked staging lead is stored and its Formspree-delivered email is confirmed received.
+1. A marked staging lead is stored and its Apps-Script-delivered email is confirmed received in `shaisystems5@gmail.com`.
 2. Sites returns the exact custom-domain DNS records for both apex and `www`.
 3. The user approves one consolidated live-cutover request containing Sites DNS values and the rollback values above.
 4. The candidate commit and Sites version are recorded in the handoff.

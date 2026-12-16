@@ -143,45 +143,54 @@ async function enforceRateLimit(request, env, now) {
   return { fingerprint, allowed: Number(row?.count || 0) <= 5 };
 }
 
-async function sendFormspreeNotification(env, lead) {
-  const formId = env.FORMSPREE_FORM_ID;
-  if (!formId) return { status: "not_configured", error: null };
-
-  const fields = lead.language === "en"
-    ? {
-        "Full Name": lead.full_name,
-        Phone: lead.phone,
-        Email: lead.email || "",
-        "Project details": lead.message || "",
-        Service: lead.service || "",
-        Consent: "yes",
-        _subject: "English lead - Shai Smart Systems"
-      }
-    : {
-        "שם": lead.full_name,
-        "טלפון": lead.phone,
-        "אימייל": lead.email || "",
-        "סוג שירות": lead.service || "",
-        "הודעה": lead.message || "",
-        privacy: "yes",
-        _subject: "ליד חדש מהאתר - שי מערכות חכמות"
-      };
-  fields["D1 Lead ID"] = lead.id;
-  fields["Stored at"] = lead.created_at;
-  fields.Source = lead.source_url || "";
+async function sendLeadNotification(env, lead, fetchImpl = fetch) {
+  const webhookUrl = String(env.LEAD_NOTIFICATION_WEBHOOK_URL || "").trim();
+  const webhookToken = String(env.LEAD_NOTIFICATION_WEBHOOK_TOKEN || "").trim();
+  if (!webhookUrl || !webhookToken) {
+    return { status: "not_configured", error: null };
+  }
 
   try {
-    const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
+    const parsedUrl = new URL(webhookUrl);
+    if (parsedUrl.protocol !== "https:") {
+      return { status: "failed", error: "Notification webhook must use HTTPS" };
+    }
+
+    const response = await fetchImpl(parsedUrl.toString(), {
       method: "POST",
       headers: {
         Accept: "application/json",
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        "Content-Type": "application/json; charset=UTF-8"
       },
-      body: new URLSearchParams(fields)
+      body: JSON.stringify({
+        token: webhookToken,
+        lead: {
+          id: lead.id,
+          createdAt: lead.created_at,
+          language: lead.language,
+          fullName: lead.full_name,
+          phone: lead.phone,
+          email: lead.email || "",
+          service: lead.service || "",
+          message: lead.message || "",
+          sourceUrl: lead.source_url || ""
+        }
+      })
     });
+
+    const detail = (await response.text()).slice(0, 300);
     if (!response.ok) {
-      const detail = (await response.text()).slice(0, 300);
       return { status: "failed", error: `HTTP ${response.status}: ${detail}` };
+    }
+
+    let result;
+    try {
+      result = JSON.parse(detail);
+    } catch {
+      return { status: "failed", error: "Notification webhook returned invalid JSON" };
+    }
+    if (result?.ok !== true) {
+      return { status: "failed", error: `Notification rejected: ${detail}` };
     }
     return { status: "sent", error: null };
   } catch (error) {
@@ -265,17 +274,22 @@ async function handleLead(request, env) {
     lead.ip_hash
   ).run();
 
-  const notification = await sendFormspreeNotification(env, lead);
-  await env.DB.prepare(
-    `UPDATE leads
-     SET notification_status = ?, notification_error = ?, notified_at = ?
-     WHERE id = ?`
-  ).bind(
-    notification.status,
-    notification.error,
-    notification.status === "sent" ? new Date().toISOString() : null,
-    lead.id
-  ).run();
+  const notification = await sendLeadNotification(env, lead);
+  try {
+    await env.DB.prepare(
+      `UPDATE leads
+       SET notification_status = ?, notification_error = ?, notified_at = ?
+       WHERE id = ?`
+    ).bind(
+      notification.status,
+      notification.error,
+      notification.status === "sent" ? new Date().toISOString() : null,
+      lead.id
+    ).run();
+  } catch {
+    // The lead is already durable. A notification bookkeeping failure must not
+    // turn a stored submission into a visitor-facing error.
+  }
 
   return json({ ok: true, id: lead.id }, 201);
 }
@@ -388,6 +402,12 @@ const worker = {
   }
 };
 
-export { addResponseHeaders, keepPlatformCopyOutOfIndex, staticAssetPath, HTML_ROUTE_FILES };
+export {
+  addResponseHeaders,
+  HTML_ROUTE_FILES,
+  keepPlatformCopyOutOfIndex,
+  sendLeadNotification,
+  staticAssetPath
+};
 export default worker;
 
