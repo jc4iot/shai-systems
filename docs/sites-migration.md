@@ -107,7 +107,7 @@ Historical leads remain in the existing Formspree account. Export them from the 
 - HTTP comparison covers all content routes, legacy `.html` routes, 404, sitemap, robots, PDF, language redirect and all UTM redirects.
 - SEO comparison checks title, description, canonical, hreflang, JSON-LD, visible text and links for all ten Hebrew/English content routes.
 - Two marked test leads were stored in D1 (Hebrew and English). Negative tests returned 422 for invalid phone, a non-storing success for the honeypot and 403 for cross-origin submission.
-- Automated desktop/mobile browser screenshots could not be captured because no browser surface was available to the computer-use tool. HTTP/DOM checks are complete; visual screenshot QA remains a reported verification limitation until a browser surface is available.
+- Headless Chrome screenshots were captured for `/` and `/en/intercom/` at 1440x1200 and 390x844. Each Sites screenshot was byte-identical (matching SHA-256) to the corresponding live Netlify screenshot.
 - Search Console live inspection has not been performed because no Search Console connector/browser session was available. Direct crawlability checks cover robots, sitemap, status codes and production SEO tags.
 
 ## Cutover gate
