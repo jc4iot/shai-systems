@@ -66,9 +66,9 @@ Rollback is to restore the four A records above, wait for authoritative/recursiv
 
 - Sites project: `appgprj_6b225305d5c48191ad6bd313f5c50ecd`.
 - Candidate URL: `https://shai-systems-migration-staging.yc250290.chatgpt.site`.
-- Candidate runtime commit: `8c2523d332f70ca2ed82ddda502269e6cae43115`.
-- Candidate Sites version: 7 (`appgprj_6b225305d5c48191ad6bd313f5c50ecd~appgver_c05232db8a7c8191907b555a7a6a1684`).
-- Candidate artifact SHA-256: `620ba8049ee8de170ab07b1c19bab2f2abdec40c0204c1504e94886c7d949347`.
+- Candidate runtime commit: `4fea6a1b6d73f6a49ef90bc79d36ae32e734fcc9`.
+- Candidate Sites version: 8 (`appgprj_6b225305d5c48191ad6bd313f5c50ecd~appgver_eecebcfc4648819191b1784b7fbd753f`).
+- Candidate artifact SHA-256: `1bafff5c7f5bbea4af8bacc3a11e1ad5feba2a0fae985119ef2b754d15ebe15c`.
 - Hosting provider: Sites Cloudflare Worker with D1 binding `DB`.
 - The platform candidate is public only for QA and receives `X-Robots-Tag: noindex, nofollow`. That header is hostname-scoped and is not emitted on `shai-systems.com`.
 - Build commands: `npm test` and `npm run build`.
@@ -137,7 +137,7 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 - SEO comparison checks title, description, canonical, hreflang, JSON-LD, visible text and links for all ten Hebrew/English content routes.
 - Two marked test leads were stored in D1 (Hebrew and English). Negative tests returned 422 for invalid phone, a non-storing success for the honeypot and 403 for cross-origin submission.
 - Earlier marked Formspree experiments are retained in D1/audit history but are not accepted as proof for the replacement flow. The cutover gate requires a fresh marked D1-to-Apps-Script-to-Gmail test whose D1 row is `sent` and whose message is observed in `shaisystems5@gmail.com`.
-- 2026-12-16 notification work: the branch now sends only to the authenticated Apps Script webhook after the D1 insert. The script fixes the recipient in server code, and the Worker preserves a stored lead even if notification bookkeeping fails. Targeted tests (10/10) and the Sites build passed. The staging runtime previously tested was version 7; its mail path was still Formspree. The `FORMSPREE_FORM_ID` staging environment variable was removed. The Apps Script deployment, new Sites version, fresh marked D1 row and mailbox delivery remain unverified; this gate is open.
+- 2026-12-16 notification work: Sites version 8 sends only to the authenticated Apps Script webhook after the D1 insert. The script fixes the recipient in server code, and the Worker preserves a stored lead even if notification bookkeeping fails. Targeted tests (10/10) and the Sites build passed. The `FORMSPREE_FORM_ID` staging environment variable was removed. The version 8 response retains `X-Robots-Tag: noindex, nofollow`. One form-equivalent `[SITE-TEST]` POST returned 201; D1 contains exactly one matching row (`f1c00660-98c1-465e-a935-cf086d2a348d`). Its notification status is `not_configured`, because the Apps Script deployment and Sites webhook settings are still pending. No email delivery has been verified; this gate remains open.
 - Direct pre-cutover HTTP requests to the Sites targets for both custom hosts return a redirect to the corresponding HTTPS URL. Direct TLS handshakes still fail while Sites reports `ssl_status: pending_validation`; the A/CNAME cutover and subsequent certificate issuance must be verified before declaring HTTPS ready.
 - Headless Chrome screenshots were captured for `/` and `/en/intercom/` at 1440x1200 and 390x844. Each Sites screenshot was byte-identical (matching SHA-256) to the corresponding live Netlify screenshot.
 - Search Console live inspection has not been performed because no Search Console connector/browser session was available. Direct crawlability checks cover robots, sitemap, status codes and production SEO tags.
