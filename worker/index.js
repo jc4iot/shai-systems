@@ -143,41 +143,41 @@ async function enforceRateLimit(request, env, now) {
   return { fingerprint, allowed: Number(row?.count || 0) <= 5 };
 }
 
-async function sendPostmarkNotification(env, lead) {
-  const token = env.POSTMARK_SERVER_TOKEN;
-  const to = env.LEAD_NOTIFY_TO;
-  const from = env.LEAD_NOTIFY_FROM;
-  if (!token || !to || !from) return { status: "not_configured", error: null };
+async function sendFormspreeNotification(env, lead) {
+  const formId = env.FORMSPREE_FORM_ID;
+  if (!formId) return { status: "not_configured", error: null };
 
-  const text = [
-    `Lead ID: ${lead.id}`,
-    `Created: ${lead.created_at}`,
-    `Language: ${lead.language}`,
-    `Name: ${lead.full_name}`,
-    `Phone: ${lead.phone}`,
-    `Email: ${lead.email || "-"}`,
-    `Service: ${lead.service || "-"}`,
-    `Message: ${lead.message || "-"}`,
-    `Source: ${lead.source_url || "-"}`
-  ].join("\n");
+  const fields = lead.language === "en"
+    ? {
+        "Full Name": lead.full_name,
+        Phone: lead.phone,
+        Email: lead.email || "",
+        "Project details": lead.message || "",
+        Service: lead.service || "",
+        Consent: "yes",
+        _subject: "English lead - Shai Smart Systems"
+      }
+    : {
+        "שם": lead.full_name,
+        "טלפון": lead.phone,
+        "אימייל": lead.email || "",
+        "סוג שירות": lead.service || "",
+        "הודעה": lead.message || "",
+        privacy: "yes",
+        _subject: "ליד חדש מהאתר - שי מערכות חכמות"
+      };
+  fields["D1 Lead ID"] = lead.id;
+  fields["Stored at"] = lead.created_at;
+  fields.Source = lead.source_url || "";
 
   try {
-    const response = await fetch("https://api.postmarkapp.com/email", {
+    const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
       method: "POST",
       headers: {
         Accept: "application/json",
-        "Content-Type": "application/json",
-        "X-Postmark-Server-Token": token
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
       },
-      body: JSON.stringify({
-        From: from,
-        To: to,
-        Subject: lead.language === "en"
-          ? "English lead - Shai Smart Systems"
-          : "ליד חדש מהאתר - שי מערכות חכמות",
-        TextBody: text,
-        MessageStream: "outbound"
-      })
+      body: new URLSearchParams(fields)
     });
     if (!response.ok) {
       const detail = (await response.text()).slice(0, 300);
@@ -265,7 +265,7 @@ async function handleLead(request, env) {
     lead.ip_hash
   ).run();
 
-  const notification = await sendPostmarkNotification(env, lead);
+  const notification = await sendFormspreeNotification(env, lead);
   await env.DB.prepare(
     `UPDATE leads
      SET notification_status = ?, notification_error = ?, notified_at = ?

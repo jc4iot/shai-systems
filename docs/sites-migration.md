@@ -95,11 +95,9 @@ Runtime key names (values are never committed):
 
 - `LEAD_HASH_SALT` (secret)
 - `LEADS_ADMIN_EMAILS`
-- `LEAD_NOTIFY_TO`
-- `LEAD_NOTIFY_FROM`
-- `POSTMARK_SERVER_TOKEN` (secret)
+- `FORMSPREE_FORM_ID`
 
-Email notifications require a Postmark server token and a verified sender address. This is the remaining provider/authorization decision before live cutover. `LEAD_NOTIFY_TO` is prepared for `shaisystems5@gmail.com`; no Postmark secret or sender has been configured.
+During the dual-run period, Formspree is used only as the notification transport after the D1 insert succeeds. Formspree is no longer the durable form endpoint or source of truth. A Formspree failure is recorded on the D1 row and does not lose or reject the stored lead.
 
 Historical leads remain in the existing Formspree account. Export them from the Formspree submissions dashboard before that service is ever disconnected. The migration does not delete or move them automatically.
 
@@ -140,8 +138,7 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 
 Do not change DNS until all of the following are true:
 
-1. Postmark sender/token is approved and configured.
-2. A marked staging lead is stored and its email is confirmed received.
+1. A marked staging lead is stored and its Formspree-delivered email is confirmed received.
 3. Sites returns the exact custom-domain DNS records for both apex and `www`.
 4. The user approves one consolidated live-cutover request containing Sites DNS values and the rollback values above.
 5. The candidate commit and Sites version are recorded in the handoff.
