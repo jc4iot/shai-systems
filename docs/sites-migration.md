@@ -66,6 +66,9 @@ Rollback is to restore the four A records above, wait for authoritative/recursiv
 
 - Sites project: `appgprj_6b225305d5c48191ad6bd313f5c50ecd`.
 - Candidate URL: `https://shai-systems-migration-staging.yc250290.chatgpt.site`.
+- Candidate runtime commit: `578ee43d72b179728d805475bcfa3a0f1ad9415d`.
+- Candidate Sites version: 6 (`appgprj_6b225305d5c48191ad6bd313f5c50ecd~appgver_78f117388aec8191a86ff00c9347900e`).
+- Candidate artifact SHA-256: `ab889f6cde4f15ed076a01ecb37d862a67a3234325f8bc63259a1c5f5d26c106`.
 - Hosting provider: Sites Cloudflare Worker with D1 binding `DB`.
 - The platform candidate is public only for QA and receives `X-Robots-Tag: noindex, nofollow`. That header is hostname-scoped and is not emitted on `shai-systems.com`.
 - Build commands: `npm test` and `npm run build`.
@@ -99,6 +102,29 @@ Runtime key names (values are never committed):
 Email notifications require a Postmark server token and a verified sender address. This is the remaining provider/authorization decision before live cutover. `LEAD_NOTIFY_TO` is prepared for `shaisystems5@gmail.com`; no Postmark secret or sender has been configured.
 
 Historical leads remain in the existing Formspree account. Export them from the Formspree submissions dashboard before that service is ever disconnected. The migration does not delete or move them automatically.
+
+## Prepared custom domains
+
+Both domains are attached to the Sites project and are pending DNS validation. These values were returned by Sites on 2026-12-16.
+
+Validation records to add while the existing A records continue serving Netlify:
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `_openai-site-verification.shai-systems.com` | TXT | `openai-site-verification=dzcjXZfvdU9lLYstCW5IqoE_VoQSFTIltzwh7XFi-mc` |
+| `_cf-custom-hostname.shai-systems.com` | TXT | `67897373-64ef-404b-ac6d-dbb8272ef2ff` |
+| `_openai-site-verification.www.shai-systems.com` | TXT | `openai-site-verification=Vyx1RNaA5b0Usbg3-G8tpZoKZL6717H6J2eHBpHV4Qg` |
+| `_cf-custom-hostname.www.shai-systems.com` | TXT | `412405db-bf0f-47de-bf94-eca85e8ab630` |
+
+After Sites reports validation/SSL ready, the live cutover records are:
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `shai-systems.com` | A | `162.159.143.30` |
+| `shai-systems.com` | A | `172.66.3.26` |
+| `www.shai-systems.com` | CNAME | `custom-domains.chatgpt.site.` |
+
+At cutover, replace only the four existing web A records. Leave NS and any mail-related records untouched. During the 120-second TTL transition, old resolvers continue reaching Netlify/Formspree while new resolvers reach Sites/D1.
 
 ## Verification record
 
