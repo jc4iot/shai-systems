@@ -1,0 +1,11 @@
+{
+  "name": "shai-systems-sites-deployment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-sites.mjs",
+    "test": "node --test tests/sites-worker.test.mjs"
+  }
+}
+

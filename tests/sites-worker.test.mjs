@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { addResponseHeaders, staticAssetPath } from "../worker/index.js";
+
+test("maps public routes to the original static files", () => {
+  assert.equal(staticAssetPath("/"), "/index.html");
+  assert.equal(staticAssetPath("/en/intercom/"), "/en/intercom/index.html");
+  assert.equal(staticAssetPath("/accessibility"), "/accessibility.html");
+  assert.equal(staticAssetPath("/onepager.html"), "/onepager.html");
+});
+
+test("preserves the immutable cache contract for versioned CSS and JS", async () => {
+  const css = addResponseHeaders(new Response("x"), "/style.css");
+  const js = addResponseHeaders(new Response("x"), "/script.js");
+  const contactEvents = addResponseHeaders(new Response("x"), "/contact-events.js");
+  assert.equal(css.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+  assert.equal(js.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+  assert.equal(contactEvents.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+});
+
+test("sets noindex on the PDF response header", () => {
+  const response = addResponseHeaders(new Response("pdf"), "/onepager.pdf");
+  assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
+});
+

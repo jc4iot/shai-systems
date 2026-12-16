@@ -12,3 +12,13 @@ desktop.ini
 # Editor
 .vscode/
 *.swp
+
+# ChatGPT Sites local/build artifacts
+dist/
+outputs/
+node_modules/
+.sites-checkout/
+.sites-checkout-*/
+.sites-runtime/
+.wrangler/
+

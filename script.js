@@ -9,7 +9,7 @@
    1. CONFIG
    ================================================================ */
 const CONFIG = {
-  formspreeId:  'mbdepngj',
+  formEndpoint: '/api/leads',
   phone:        '0549019815',
   phoneDisplay: '054-9019815',
   waPhone:      '972549019815',
@@ -606,7 +606,7 @@ const Form = {
       : 'Sending your details…';
 
     const formData = new FormData(this.formEl);
-    const url      = `https://formspree.io/f/${CONFIG.formspreeId}`;
+    const url      = CONFIG.formEndpoint;
 
     try {
       const res = await fetch(url, {
