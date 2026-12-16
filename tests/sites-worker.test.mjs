@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addResponseHeaders, HTML_ROUTE_FILES, staticAssetPath } from "../worker/index.js";
+import {
+  addResponseHeaders,
+  HTML_ROUTE_FILES,
+  keepPlatformCopyOutOfIndex,
+  staticAssetPath
+} from "../worker/index.js";
 
 test("maps public routes to the original static files", () => {
   assert.equal(staticAssetPath("/"), "/index.html");
@@ -28,5 +33,12 @@ test("preserves the immutable cache contract for versioned CSS and JS", async ()
 test("sets noindex on the PDF response header", () => {
   const response = addResponseHeaders(new Response("pdf"), "/onepager.pdf");
   assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
+});
+
+test("keeps only the platform staging hostname out of search indexes", () => {
+  const staging = keepPlatformCopyOutOfIndex(new Response("x"), "example.chatgpt.site");
+  const custom = keepPlatformCopyOutOfIndex(new Response("x"), "shai-systems.com");
+  assert.equal(staging.headers.get("X-Robots-Tag"), "noindex, nofollow");
+  assert.equal(custom.headers.get("X-Robots-Tag"), null);
 });
 

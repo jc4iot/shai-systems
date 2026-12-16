@@ -87,6 +87,13 @@ function addResponseHeaders(response, pathname) {
   return new Response(response.body, { status: response.status, headers });
 }
 
+function keepPlatformCopyOutOfIndex(response, hostname) {
+  if (!hostname.endsWith(".chatgpt.site")) return response;
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, { status: response.status, headers });
+}
+
 function formValue(form, names) {
   for (const name of names) {
     const value = form.get(name);
@@ -374,10 +381,13 @@ const worker = {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD", ...SECURITY_HEADERS } });
     }
-    return serveStatic(request, env, url.pathname);
+    return keepPlatformCopyOutOfIndex(
+      await serveStatic(request, env, url.pathname),
+      url.hostname
+    );
   }
 };
 
-export { addResponseHeaders, staticAssetPath, HTML_ROUTE_FILES };
+export { addResponseHeaders, keepPlatformCopyOutOfIndex, staticAssetPath, HTML_ROUTE_FILES };
 export default worker;
 
