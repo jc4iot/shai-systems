@@ -345,7 +345,7 @@ async function serveStatic(request, env, pathname) {
   }
 
   const assetUrl = new URL(request.url);
-  assetUrl.pathname = staticAssetPath(pathname);
+  assetUrl.pathname = `/_site_assets${staticAssetPath(pathname)}`;
   let response = await env.ASSETS.fetch(new Request(assetUrl, request));
   if (response.status === 404) {
     return htmlResponse("/404.html", 404);

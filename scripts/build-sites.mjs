@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, "dist");
-const client = resolve(output, "client");
+// Keep deploy assets under an internal prefix so Sites does not serve them
+// before the Worker can apply the legacy redirects, headers and status codes.
+const client = resolve(output, "client", "_site_assets");
 
 const publicEntries = [
   "index.html",
