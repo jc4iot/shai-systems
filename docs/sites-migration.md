@@ -1,0 +1,124 @@
+# Netlify to ChatGPT Sites migration runbook
+
+Last updated: 2026-12-16 (Asia/Jerusalem)
+
+## Scope and source of truth
+
+- Production domain remains `shai-systems.com`.
+- Existing repository remains the source of truth.
+- Migration branch: `codex/migrate-to-chatgpt-sites-20261216`.
+- Baseline commit inspected against the live Netlify site: `eda8bd9d4f3235e57b20a68dd56b57d94584d5cc`.
+- The Sites source/version record stores the exact full commit SHA deployed. A Git merge by itself does not publish to Sites.
+- The knowledge centre is not included. The deploy allowlist in `scripts/build-sites.mjs` contains only the existing public site, assets and one-pager.
+
+## Existing production baseline
+
+- Hosting: Netlify site `aa3e14a2-026e-4089-aa2a-6f4fb2105e8e` (`fastidious-peony-fc4049`).
+- Build: no compilation; Netlify publishes the repository root with `netlify deploy --prod --dir . --site aa3e14a2-026e-4089-aa2a-6f4fb2105e8e`.
+- Forms: Formspree form `mbdepngj` from both Hebrew and English forms.
+- Live CSS, JavaScript, sitemap and robots files were byte-identical to the baseline repository. Netlify rewrites `.html` links to pretty URLs in served HTML.
+- Netlify dependencies retained for rollback: security/cache headers, `www` redirect, `?lang=en` redirect, eight UTM redirects and Formspree delivery.
+
+### Public routes
+
+The following return the same status on Netlify and the Sites candidate:
+
+- `/`, `/en/`
+- `/security-cameras/`, `/en/security-cameras/`
+- `/smart-home/`, `/en/smart-home/`
+- `/alarm-systems/`, `/en/alarm-systems/`
+- `/intercom/`, `/en/intercom/`
+- `/accessibility`, `/accessibility.html`
+- `/onepager`, `/onepager.html`, `/onepager.pdf`
+- `/sitemap.xml`, `/robots.txt`
+- unknown routes return the existing `404.html` with status 404
+
+Redirects preserved with their existing status and destination path/query:
+
+- `/?lang=en` -> `/en/?lang=en` (301)
+- `/wa-private`, `/wa-pro`, `/mail-private`, `/mail-pro`
+- `/ig-private`, `/ig-pro`, `/fb-private`, `/fb-pro` (302)
+- `www.shai-systems.com/*` -> `https://shai-systems.com/*` (301)
+
+## DNS snapshot and rollback
+
+Authoritative records captured from `dns1.p01.nsone.net` before any change:
+
+| Name | Type | TTL | Value |
+| --- | --- | ---: | --- |
+| `shai-systems.com` | A | 120 | `35.157.26.135` |
+| `shai-systems.com` | A | 120 | `63.176.8.218` |
+| `www.shai-systems.com` | A | 120 | `35.157.26.135` |
+| `www.shai-systems.com` | A | 120 | `63.176.8.218` |
+
+Nameservers remain unchanged:
+
+- `dns1.p01.nsone.net`
+- `dns2.p01.nsone.net`
+- `dns3.p01.nsone.net`
+- `dns4.p01.nsone.net`
+
+No apex MX, apex TXT, apex AAAA, `www` CNAME or `_dmarc` record was returned at capture time. Do not change mail-related records during the web cutover.
+
+Rollback is to restore the four A records above, wait for authoritative/recursive DNS to return the Netlify addresses, then verify `/`, `/en/intercom/` and a marked Formspree test. Netlify and Formspree must remain enabled until separately approved for retirement.
+
+## ChatGPT Sites candidate
+
+- Sites project: `appgprj_6b225305d5c48191ad6bd313f5c50ecd`.
+- Candidate URL: `https://shai-systems-migration-staging.yc250290.chatgpt.site`.
+- Hosting provider: Sites Cloudflare Worker with D1 binding `DB`.
+- The platform candidate is public only for QA and receives `X-Robots-Tag: noindex, nofollow`. That header is hostname-scoped and is not emitted on `shai-systems.com`.
+- Build commands: `npm test` and `npm run build`.
+- Deployment output: `dist/server/index.js`, `dist/client/_site_assets/` and `dist/.openai/hosting.json`.
+
+The Worker preserves the existing routes, redirects, cache headers and security headers. Static files are stored under an internal deploy prefix so Sites cannot bypass the compatibility routing.
+
+## Lead handling
+
+The public forms keep their fields, appearance and success/error behaviour. Their infrastructure endpoint is now same-origin `POST /api/leads`.
+
+Processing order:
+
+1. Enforce request-size and same-origin checks.
+2. Apply honeypot, field validation and hourly hashed-client rate limiting.
+3. Insert the lead into D1.
+4. Attempt the email notification.
+5. Record `sent`, `failed` or `not_configured` without deleting the lead.
+6. Return success after durable storage even if notification delivery fails.
+
+D1 tables: `leads` and `lead_rate_limits`. The owner can inspect them through Sites database tools. CSV export is available at `/api/admin/leads.csv` only to the comma-separated ChatGPT identities in `LEADS_ADMIN_EMAILS`; anonymous users are sent through Sign in with ChatGPT and unauthorized identities receive 403.
+
+Runtime key names (values are never committed):
+
+- `LEAD_HASH_SALT` (secret)
+- `LEADS_ADMIN_EMAILS`
+- `LEAD_NOTIFY_TO`
+- `LEAD_NOTIFY_FROM`
+- `POSTMARK_SERVER_TOKEN` (secret)
+
+Email notifications require a Postmark server token and a verified sender address. This is the remaining provider/authorization decision before live cutover. `LEAD_NOTIFY_TO` is prepared for `shaisystems5@gmail.com`; no Postmark secret or sender has been configured.
+
+Historical leads remain in the existing Formspree account. Export them from the Formspree submissions dashboard before that service is ever disconnected. The migration does not delete or move them automatically.
+
+## Verification record
+
+- Unit tests cover public route mapping, `.html` compatibility, immutable CSS/JS caching, PDF noindex and staging-only noindex.
+- Candidate build succeeds without external dependencies.
+- HTTP comparison covers all content routes, legacy `.html` routes, 404, sitemap, robots, PDF, language redirect and all UTM redirects.
+- SEO comparison checks title, description, canonical, hreflang, JSON-LD, visible text and links for all ten Hebrew/English content routes.
+- Two marked test leads were stored in D1 (Hebrew and English). Negative tests returned 422 for invalid phone, a non-storing success for the honeypot and 403 for cross-origin submission.
+- Automated desktop/mobile browser screenshots could not be captured because no browser surface was available to the computer-use tool. HTTP/DOM checks are complete; visual screenshot QA remains a reported verification limitation until a browser surface is available.
+- Search Console live inspection has not been performed because no Search Console connector/browser session was available. Direct crawlability checks cover robots, sitemap, status codes and production SEO tags.
+
+## Cutover gate
+
+Do not change DNS until all of the following are true:
+
+1. Postmark sender/token is approved and configured.
+2. A marked staging lead is stored and its email is confirmed received.
+3. Sites returns the exact custom-domain DNS records for both apex and `www`.
+4. The user approves one consolidated live-cutover request containing Sites DNS values and the rollback values above.
+5. The candidate commit and Sites version are recorded in the handoff.
+
+After DNS change, verify the real domain is served by Sites, HTTPS is valid, the route/SEO comparison passes on the real domain, and a marked real-domain lead is both stored and delivered by email. Roll back immediately for a critical rendering, crawlability or lead-capture failure.
+
