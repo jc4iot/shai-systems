@@ -66,9 +66,9 @@ Rollback is to restore the four A records above, wait for authoritative/recursiv
 
 - Sites project: `appgprj_6b225305d5c48191ad6bd313f5c50ecd`.
 - Candidate URL: `https://shai-systems-migration-staging.yc250290.chatgpt.site`.
-- Candidate runtime commit: `578ee43d72b179728d805475bcfa3a0f1ad9415d`.
-- Candidate Sites version: 6 (`appgprj_6b225305d5c48191ad6bd313f5c50ecd~appgver_78f117388aec8191a86ff00c9347900e`).
-- Candidate artifact SHA-256: `ab889f6cde4f15ed076a01ecb37d862a67a3234325f8bc63259a1c5f5d26c106`.
+- Candidate runtime commit: `8c2523d332f70ca2ed82ddda502269e6cae43115`.
+- Candidate Sites version: 7 (`appgprj_6b225305d5c48191ad6bd313f5c50ecd~appgver_c05232db8a7c8191907b555a7a6a1684`).
+- Candidate artifact SHA-256: `620ba8049ee8de170ab07b1c19bab2f2abdec40c0204c1504e94886c7d949347`.
 - Hosting provider: Sites Cloudflare Worker with D1 binding `DB`.
 - The platform candidate is public only for QA and receives `X-Robots-Tag: noindex, nofollow`. That header is hostname-scoped and is not emitted on `shai-systems.com`.
 - Build commands: `npm test` and `npm run build`.
@@ -131,6 +131,7 @@ At cutover, replace only the four existing web A records. Leave NS and any mail-
 - HTTP comparison covers all content routes, legacy `.html` routes, 404, sitemap, robots, PDF, language redirect and all UTM redirects.
 - SEO comparison checks title, description, canonical, hreflang, JSON-LD, visible text and links for all ten Hebrew/English content routes.
 - Two marked test leads were stored in D1 (Hebrew and English). Negative tests returned 422 for invalid phone, a non-storing success for the honeypot and 403 for cross-origin submission.
+- A marked D1-to-Formspree test lead (`13c3fe35-5cc8-483f-b423-7831c00e0053`) was stored first and then updated to `notification_status=sent` with no notification error. The connected Gmail account is `yc250290@gmail.com`, not the configured destination `shaisystems5@gmail.com`, so inbox delivery still requires confirmation from the destination mailbox owner.
 - Headless Chrome screenshots were captured for `/` and `/en/intercom/` at 1440x1200 and 390x844. Each Sites screenshot was byte-identical (matching SHA-256) to the corresponding live Netlify screenshot.
 - Search Console live inspection has not been performed because no Search Console connector/browser session was available. Direct crawlability checks cover robots, sitemap, status codes and production SEO tags.
 
