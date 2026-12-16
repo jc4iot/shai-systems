@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addResponseHeaders, staticAssetPath } from "../worker/index.js";
+import { addResponseHeaders, HTML_ROUTE_FILES, staticAssetPath } from "../worker/index.js";
 
 test("maps public routes to the original static files", () => {
   assert.equal(staticAssetPath("/"), "/index.html");
   assert.equal(staticAssetPath("/en/intercom/"), "/en/intercom/index.html");
   assert.equal(staticAssetPath("/accessibility"), "/accessibility.html");
   assert.equal(staticAssetPath("/onepager.html"), "/onepager.html");
+});
+
+test("maps both extensionless and .html addresses without redirects", () => {
+  assert.equal(HTML_ROUTE_FILES.get("/accessibility"), "accessibility.html");
+  assert.equal(HTML_ROUTE_FILES.get("/accessibility.html"), "accessibility.html");
+  assert.equal(HTML_ROUTE_FILES.get("/en/intercom/"), "en/intercom/index.html");
+  assert.equal(HTML_ROUTE_FILES.get("/en/intercom/index.html"), "en/intercom/index.html");
 });
 
 test("preserves the immutable cache contract for versioned CSS and JS", async () => {

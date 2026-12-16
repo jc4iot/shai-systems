@@ -5,6 +5,38 @@ const SECURITY_HEADERS = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
 };
 
+// Replaced with the source HTML at build time. Serving HTML directly avoids
+// provider-level pretty-URL redirects and preserves the existing status codes.
+const HTML_DOCUMENTS = null;
+
+const HTML_ROUTE_FILES = new Map([
+  ["/", "index.html"],
+  ["/index.html", "index.html"],
+  ["/404.html", "404.html"],
+  ["/accessibility", "accessibility.html"],
+  ["/accessibility.html", "accessibility.html"],
+  ["/onepager", "onepager.html"],
+  ["/onepager.html", "onepager.html"],
+  ["/alarm-systems/", "alarm-systems/index.html"],
+  ["/alarm-systems/index.html", "alarm-systems/index.html"],
+  ["/intercom/", "intercom/index.html"],
+  ["/intercom/index.html", "intercom/index.html"],
+  ["/security-cameras/", "security-cameras/index.html"],
+  ["/security-cameras/index.html", "security-cameras/index.html"],
+  ["/smart-home/", "smart-home/index.html"],
+  ["/smart-home/index.html", "smart-home/index.html"],
+  ["/en/", "en/index.html"],
+  ["/en/index.html", "en/index.html"],
+  ["/en/alarm-systems/", "en/alarm-systems/index.html"],
+  ["/en/alarm-systems/index.html", "en/alarm-systems/index.html"],
+  ["/en/intercom/", "en/intercom/index.html"],
+  ["/en/intercom/index.html", "en/intercom/index.html"],
+  ["/en/security-cameras/", "en/security-cameras/index.html"],
+  ["/en/security-cameras/index.html", "en/security-cameras/index.html"],
+  ["/en/smart-home/", "en/smart-home/index.html"],
+  ["/en/smart-home/index.html", "en/smart-home/index.html"]
+]);
+
 const TRACKING_REDIRECTS = new Map([
   ["/wa-private", "/?utm_source=whatsapp&utm_medium=messaging&utm_campaign=private"],
   ["/wa-pro", "/?utm_source=whatsapp&utm_medium=messaging&utm_campaign=professional"],
@@ -287,7 +319,20 @@ function staticAssetPath(pathname) {
   return pathname;
 }
 
+function htmlResponse(pathname, status = 200) {
+  const file = HTML_ROUTE_FILES.get(pathname);
+  const html = file && HTML_DOCUMENTS?.[file];
+  if (html == null) return null;
+  return addResponseHeaders(new Response(html, {
+    status,
+    headers: { "Content-Type": "text/html; charset=UTF-8" }
+  }), pathname);
+}
+
 async function serveStatic(request, env, pathname) {
+  const directHtml = htmlResponse(pathname);
+  if (directHtml) return directHtml;
+
   if (!env.ASSETS?.fetch) {
     return new Response("Static asset binding unavailable", { status: 503, headers: SECURITY_HEADERS });
   }
@@ -296,9 +341,7 @@ async function serveStatic(request, env, pathname) {
   assetUrl.pathname = staticAssetPath(pathname);
   let response = await env.ASSETS.fetch(new Request(assetUrl, request));
   if (response.status === 404) {
-    const notFoundUrl = new URL("/404.html", request.url);
-    const notFound = await env.ASSETS.fetch(new Request(notFoundUrl, request));
-    response = new Response(notFound.body, { status: 404, headers: notFound.headers });
+    return htmlResponse("/404.html", 404);
   }
   return addResponseHeaders(response, pathname);
 }
@@ -335,6 +378,6 @@ const worker = {
   }
 };
 
-export { addResponseHeaders, staticAssetPath };
+export { addResponseHeaders, staticAssetPath, HTML_ROUTE_FILES };
 export default worker;
 
