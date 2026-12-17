@@ -1,0 +1,86 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { categories, articles, englishArticles } from './content.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const failures = [];
+const check = (condition, message) => { if (!condition) failures.push(message); };
+const strip = value => String(value).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+
+check(categories.length === 6, `Expected 6 categories, found ${categories.length}`);
+check(articles.length === 15, `Expected 15 Hebrew guides, found ${articles.length}`);
+check(englishArticles.length === 1, `Expected 1 English guide, found ${englishArticles.length}`);
+
+const generated = [
+  'knowledge/index.html',
+  ...categories.map(item => `knowledge/${item.path}/index.html`),
+  ...articles.map(item => `knowledge/${item.path}/index.html`),
+  ...englishArticles.map(item => `${item.path}/index.html`),
+];
+
+const titles = new Set();
+const descriptions = new Set();
+for (const relative of generated) {
+  const file = path.join(root, relative);
+  check(fs.existsSync(file), `Missing generated page: ${relative}`);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8');
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/s)?.[1];
+  check((html.match(/<h1[ >]/g) || []).length === 1, `Expected one H1: ${relative}`);
+  check(Boolean(title), `Missing title: ${relative}`);
+  check(Boolean(description), `Missing meta description: ${relative}`);
+  check(/<link rel="canonical" href="https:\/\/shai-systems\.com\//.test(html), `Missing canonical: ${relative}`);
+  check(/application\/ld\+json/.test(html), `Missing structured data: ${relative}`);
+  check(/class="breadcrumbs/.test(html), `Missing breadcrumbs: ${relative}`);
+  if (title) { check(!titles.has(title), `Duplicate title: ${title}`); titles.add(title); }
+  if (description) { check(!descriptions.has(description), `Duplicate description: ${description}`); descriptions.add(description); }
+  for (const href of html.matchAll(/href="([^"]+)"/g)) {
+    const url = href[1];
+    if (!url.startsWith('/') || url.startsWith('//') || url.startsWith('/#')) continue;
+    const clean = url.split(/[?#]/)[0];
+    if (!clean || /\.(css|js|png|jpg|jpeg|webp|svg|ico|pdf)$/i.test(clean)) continue;
+    const target = path.join(root, clean.replace(/^\//, ''), clean.endsWith('/') ? 'index.html' : '');
+    check(fs.existsSync(target), `Broken internal link in ${relative}: ${url}`);
+  }
+}
+
+for (const article of [...articles, ...englishArticles]) {
+  check(Boolean(article.standaloneQuestion), `Missing standalone question: ${article.id}`);
+  check(strip(article.body).includes(strip(article.standaloneAnswer)), `Standalone answer is not present verbatim in body: ${article.id}`);
+  check(Boolean(article.summary) && Boolean(article.meta), `Missing summary/meta: ${article.id}`);
+}
+
+const script = fs.readFileSync(path.join(root, 'knowledge/knowledge.js'), 'utf8');
+const sandbox = { document: { addEventListener() {} }, console };
+vm.createContext(sandbox);
+vm.runInContext(`${script}\n;globalThis.__Knowledge = Knowledge;`, sandbox);
+const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'knowledge/search-index.json'), 'utf8'));
+const search = query => searchIndex.map(item => ({ item, score: sandbox.__Knowledge.score(item, query) })).filter(item => item.score >= 20).sort((a, b) => b.score - a.score)[0]?.item.u || null;
+const searches = [
+  ['מצלמות בלי לחצוב', '/knowledge/cameras/existing-home/'],
+  ['בלי תעלות על הקיר', '/knowledge/cameras/existing-home/'],
+  ['הזום נתקע בממד', '/knowledge/network/safe-room-wifi/'],
+  ['אין וייפיי בממ״ד', '/knowledge/network/safe-room-wifi/'],
+  ['מה להכין לפני הטיח', '/knowledge/before-closing-walls/'],
+  ['אזעקה כשאני בחול', '/knowledge/alarms/home-in-israel/'],
+  ['ועד בית אינטרקום ישן', '/knowledge/intercom/apartment-upgrade/'],
+  ['להנמיך מוזיקה בחוץ', '/knowledge/audio/business-zones/'],
+  ['תרחיש יציאה מהבית', '/knowledge/smart-home/planning-scenes/'],
+  ['מתכון לעוגת שוקולד', null],
+];
+for (const [query, expected] of searches) check(search(query) === expected, `Search mismatch for "${query}": got ${search(query)}, expected ${expected}`);
+
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const relative of generated) {
+  const url = relative.replace(/index\.html$/, '').replace(/\\/g, '/');
+  check(sitemap.includes(`https://shai-systems.com/${url}`), `Missing sitemap entry: /${url}`);
+}
+
+if (failures.length) {
+  console.error(failures.map(item => `FAIL: ${item}`).join('\n'));
+  process.exit(1);
+}
+console.log(`PASS: ${generated.length} pages, ${searches.length} search cases, ${articles.length + englishArticles.length} standalone-answer checks.`);
