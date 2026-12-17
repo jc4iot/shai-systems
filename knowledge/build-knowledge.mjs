@@ -40,9 +40,9 @@ function sharedHead({ title, description, canonical, lang = 'he', alternate }) {
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="stylesheet" href="/style.css?v=20261210b" />
-  <link rel="stylesheet" href="/knowledge/knowledge.css?v=20261217b" />
+  <link rel="stylesheet" href="/knowledge/knowledge.css?v=20261217c" />
   <script defer src="/contact-events.js?v=20261210a"></script>
-  <script defer src="/knowledge/knowledge.js?v=20261217b"></script>`;
+  <script defer src="/knowledge/knowledge.js?v=20261217c"></script>`;
 }
 
 function header(lang = 'he', languageHref = null) {
@@ -88,7 +88,7 @@ function mainIndex() {
     <header class="knowledge-hero"><div class="container">${breadcrumb([{label:'עמוד הבית',href:'/'},{label:'מרכז הידע'}])}<h1>${title}</h1><p class="knowledge-hero__lead">מתכננים בית, שיפוץ או פרויקט עיצוב פנים? כאן תמצאו תשובות שיעזרו לתאם תשתיות עם החשמלאי ולהחליט מה להכין לפני שסוגרים קירות ותקרות. יש גם מדריכים לבחירת מערכת ולבדיקת ציוד שכבר מותקן.</p></div></header>
     <section class="section section--alt" aria-labelledby="categories-title"><div class="container"><div class="section-header section-header--stacked"><h2 class="heading-lg" id="categories-title">איזה תחום עניין אותך?</h2></div><div class="knowledge-category-grid">${categories.map(category => `<a class="knowledge-category" href="/knowledge/${category.path}/"><h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.description)}</p><b>למדריכים בתחום</b></a>`).join('')}</div></div></section>
     <section class="section section--white" aria-labelledby="journeys-title"><div class="container"><div class="section-header section-header--stacked"><h2 class="heading-lg" id="journeys-title">באיזה שלב אתם?</h2></div><div class="knowledge-journeys"><a href="#all-guides" data-journey="בנייה ושיפוץ"><strong>בנייה ושיפוץ</strong><span>מה כדאי להחליט ולתאם לפני שסוגרים קירות, תקרות ותוכנית חשמל.</span></a><a href="#all-guides" data-journey="בחירה ושדרוג"><strong>בחירה ושדרוג</strong><span>מה להשוות ומה לברר לפני שמחליפים או מוסיפים מערכת.</span></a><a href="#all-guides" data-journey="מערכת קיימת"><strong>מערכת קיימת</strong><span>איך לזהות מה מותקן ומה צריך לבדוק לפני שינוי.</span></a></div></div></section>
-    <section class="knowledge-search-section" aria-label="חיפוש במדריכים"><div class="container"><div class="knowledge-search-box"><form role="search" class="knowledge-search" data-knowledge-search novalidate><label for="knowledge-query">על מה רציתם לשאול?</label><div class="knowledge-search__row"><input id="knowledge-query" type="search" autocomplete="off" placeholder="לדוגמה: אין Wi-Fi בממ״ד" /><button class="btn btn--dark" type="submit">חיפוש</button></div></form><div class="knowledge-search-results" data-search-results aria-live="polite" aria-atomic="false"></div></div></div></section>
+    <section class="knowledge-topic-section" aria-labelledby="topic-picker-title"><div class="container"><div class="knowledge-topic-picker" data-topic-picker><label id="topic-picker-title" for="knowledge-topic">על איזה נושא אתם מתעניינים?</label><div class="knowledge-topic-combobox"><input id="knowledge-topic" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="knowledge-topic-list" placeholder="בחרו נושא או התחילו להקליד" /><ul id="knowledge-topic-list" class="knowledge-topic-list" role="listbox" hidden><li><a id="topic-cameras" role="option" href="/knowledge/cameras/" data-topic-aliases="מצלמה מצלמות אבטחה צילום לילה cctv">מצלמות</a></li><li><a id="topic-alarms" role="option" href="/knowledge/alarms/" data-topic-aliases="אזעקה אזעקות עזקה עזקות התראה התרעה גלאי גילוי מחיר עלות עולה">אזעקות</a></li><li><a id="topic-smart-home" role="option" href="/knowledge/smart-home/" data-topic-aliases="בית חכם חשמל חכם אוטומציה תריסים תאורה">בית חכם</a></li><li><a id="topic-network" role="option" href="/knowledge/network/" data-topic-aliases="תקשורת רשת אינטרנט וייפיי wifi wi-fi ממד ממ״ד">תקשורת ורשת</a></li><li><a id="topic-intercom" role="option" href="/knowledge/intercom/" data-topic-aliases="אינטרקום בקרת כניסה שער ועד בית">אינטרקום</a></li><li><a id="topic-audio" role="option" href="/knowledge/audio/" data-topic-aliases="אודיו שמע מוזיקה רמקול רמקולים מולטימדיה">אודיו</a></li></ul></div><p class="knowledge-topic-hint" data-topic-status aria-live="polite">אפשר לבחור מתוך ששת התחומים.</p></div></div></section>
     <section id="all-guides" class="section section--white" aria-labelledby="all-guides-title"><div class="container"><div class="section-header section-header--stacked"><h2 class="heading-lg" id="all-guides-title">כל המדריכים</h2><p class="body-md" data-guide-filter-status aria-live="polite"></p></div><div class="knowledge-card-grid" data-guide-grid>${articles.map(guideCard).join('')}</div></div></section>
   </main>${footer()}</body></html>`;
 }
@@ -126,8 +126,6 @@ for (const category of categories) write(`knowledge/${category.path}/index.html`
 for (const article of articles) write(`knowledge/${article.path}/index.html`, articlePage(article));
 for (const article of englishArticles) write(`${article.path}/index.html`, articlePage(article));
 
-const searchIndex = articles.map(article => ({ id: article.id, u: `/knowledge/${article.path}/`, t: article.title, s: article.summary, a: article.aliases, c: categoryById.get(article.category)?.name || 'תכנון', j: article.journeys }));
-write('knowledge/search-index.json', `${JSON.stringify(searchIndex)}\n`);
 write('knowledge/content-manifest.json', `${JSON.stringify({ generatedAt: releaseDate, categories: categories.length, hebrewArticles: articles.length, englishArticles: englishArticles.length, paths: allArticles.map(article => article.path) }, null, 2)}\n`);
 
 const sitemapPath = path.join(root, 'sitemap.xml');

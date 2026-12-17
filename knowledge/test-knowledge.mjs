@@ -57,6 +57,9 @@ for (const phrase of ['חיפוש מקומי באתר', 'החיפוש פועל �
 check(knowledgeHome.includes('איזה תחום עניין אותך?'), 'Missing approved category heading');
 check(knowledgeHome.includes('באיזה שלב אתם?'), 'Missing approved journey heading');
 check(knowledgeHome.includes('פרויקט עיצוב פנים'), 'Missing interior-design audience cue');
+check(knowledgeHome.includes('על איזה נושא אתם מתעניינים?'), 'Missing topic picker label');
+check(knowledgeHome.includes('role="combobox"') && knowledgeHome.includes('role="listbox"'), 'Missing accessible topic picker roles');
+check(!knowledgeHome.includes('data-knowledge-search') && !knowledgeHome.includes('search-index.json'), 'Article search remains on the knowledge home');
 check(!/[←→—–]/.test(strip(knowledgeHome)), 'Decorative arrow or long dash remains on knowledge home');
 
 for (const article of [...articles, ...englishArticles]) {
@@ -69,26 +72,18 @@ const script = fs.readFileSync(path.join(root, 'knowledge/knowledge.js'), 'utf8'
 const sandbox = { document: { addEventListener() {} }, console };
 vm.createContext(sandbox);
 vm.runInContext(`${script}\n;globalThis.__Knowledge = Knowledge;`, sandbox);
-const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'knowledge/search-index.json'), 'utf8'));
-const search = query => searchIndex.map(item => ({ item, score: sandbox.__Knowledge.score(item, query) })).filter(item => item.score >= 20).sort((a, b) => b.score - a.score)[0]?.item.u || null;
-const searches = [
-  ['מצלמות בלי לחצוב', '/knowledge/cameras/existing-home/'],
-  ['בלי תעלות על הקיר', '/knowledge/cameras/existing-home/'],
-  ['כמה עולה אזעקה', null],
-  ['מחיר אזעקה', null],
-  ['מצלמות לילה', '/knowledge/cameras/coverage/'],
-  ['הזום נתקע בממד', '/knowledge/network/safe-room-wifi/'],
-  ['אין וייפיי בממ״ד', '/knowledge/network/safe-room-wifi/'],
-  ['Wi-Fi בממ״ד', '/knowledge/network/safe-room-wifi/'],
-  ['מה להכין לפני הטיח', '/knowledge/before-closing-walls/'],
-  ['אזעקה כשאני בחול', '/knowledge/alarms/home-in-israel/'],
-  ['ועד בית אינטרקום ישן', '/knowledge/intercom/apartment-upgrade/'],
-  ['אינטרקום בשבת', '/knowledge/intercom/private-gate/'],
-  ['להנמיך מוזיקה בחוץ', '/knowledge/audio/business-zones/'],
-  ['תרחיש יציאה מהבית', '/knowledge/smart-home/planning-scenes/'],
-  ['מתכון לעוגת שוקולד', null],
-];
-for (const [query, expected] of searches) check(search(query) === expected, `Search mismatch for "${query}": got ${search(query)}, expected ${expected}`);
+const topicOptions = [...knowledgeHome.matchAll(/<a id="topic-[^"]+" role="option" href="([^"]+)" data-topic-aliases="([^"]+)">([^<]+)<\/a>/g)].map(([, href, aliases, label]) => ({ href, aliases, label }));
+check(topicOptions.length === 6, `Expected 6 topic options, found ${topicOptions.length}`);
+const topicsFor = query => topicOptions.filter(option => sandbox.__Knowledge.topicMatches(option.label, option.aliases, query)).map(option => option.href);
+for (const [query, expected] of [
+  ['עזקה', ['/knowledge/alarms/']],
+  ['אזעקה', ['/knowledge/alarms/']],
+  ['כמה עולה אזעקה', ['/knowledge/alarms/']],
+  ['מצלמות', ['/knowledge/cameras/']],
+  ['אודיו', ['/knowledge/audio/']],
+  ['מתכון לעוגה', []],
+]) check(JSON.stringify(topicsFor(query)) === JSON.stringify(expected), `Topic mismatch for "${query}": got ${topicsFor(query)}, expected ${expected}`);
+check(!fs.existsSync(path.join(root, 'knowledge/search-index.json')), 'Obsolete article search index still exists');
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const relative of generated) {
@@ -100,4 +95,4 @@ if (failures.length) {
   console.error(failures.map(item => `FAIL: ${item}`).join('\n'));
   process.exit(1);
 }
-console.log(`PASS: ${generated.length} pages, ${searches.length} search cases, ${articles.length + englishArticles.length} standalone-answer checks.`);
+console.log(`PASS: ${generated.length} pages, 6 topic-picker cases, ${articles.length + englishArticles.length} standalone-answer checks.`);
