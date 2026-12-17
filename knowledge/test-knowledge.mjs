@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { categories, articles, englishArticles } from './content.mjs';
+import { categories, articles } from './content.mjs';
+import { englishCategories, englishArticles } from './content-en.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -11,11 +12,14 @@ const strip = value => String(value).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9
 
 check(categories.length === 6, `Expected 6 categories, found ${categories.length}`);
 check(articles.length === 15, `Expected 15 Hebrew guides, found ${articles.length}`);
-check(englishArticles.length === 1, `Expected 1 English guide, found ${englishArticles.length}`);
+check(englishCategories.length === 6, `Expected 6 English categories, found ${englishCategories.length}`);
+check(englishArticles.length === 15, `Expected 15 English guides, found ${englishArticles.length}`);
 
 const generated = [
   'knowledge/index.html',
+  'en/knowledge/index.html',
   ...categories.map(item => `knowledge/${item.path}/index.html`),
+  ...englishCategories.map(item => `en/knowledge/${item.path}/index.html`),
   ...articles.map(item => `knowledge/${item.path}/index.html`),
   ...englishArticles.map(item => `${item.path}/index.html`),
 ];
@@ -50,6 +54,7 @@ for (const relative of generated) {
 }
 
 const knowledgeHome = fs.readFileSync(path.join(root, 'knowledge/index.html'), 'utf8');
+const englishKnowledgeHome = fs.readFileSync(path.join(root, 'en/knowledge/index.html'), 'utf8');
 check(knowledgeHome.indexOf('data-topic-picker') > knowledgeHome.indexOf('<h1>'), 'Topic picker must follow the page H1');
 check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('knowledge-hero__lead'), 'Topic picker must precede the supporting hero copy');
 check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('knowledge-category-grid'), 'Topic picker must precede category navigation');
@@ -71,11 +76,34 @@ check(/<a class="knowledge-card" href="\/knowledge\/[^"]+\/"/.test(knowledgeHome
 check(knowledgeHome.includes('role="combobox"') && knowledgeHome.includes('role="listbox"'), 'Missing accessible topic picker roles');
 check(!knowledgeHome.includes('data-knowledge-search') && !knowledgeHome.includes('search-index.json'), 'Article search remains on the knowledge home');
 check(!/[←→—–]/.test(strip(knowledgeHome)), 'Decorative arrow or long dash remains on knowledge home');
+check(englishKnowledgeHome.includes('lang="en" dir="ltr"'), 'English knowledge home must use LTR');
+check(englishKnowledgeHome.includes('href="/knowledge/"') && knowledgeHome.includes('href="/en/knowledge/"'), 'Knowledge home language links must be reciprocal');
+check(englishKnowledgeHome.includes('Which area are you interested in?'), 'Missing English topic picker');
+check(englishKnowledgeHome.includes('What stage are you at?'), 'Missing English journey heading');
 
 for (const article of [...articles, ...englishArticles]) {
   check(Boolean(article.standaloneQuestion), `Missing standalone question: ${article.id}`);
   check(strip(article.body).includes(strip(article.standaloneAnswer)), `Standalone answer is not present verbatim in body: ${article.id}`);
   check(Boolean(article.summary) && Boolean(article.meta), `Missing summary/meta: ${article.id}`);
+}
+
+for (const article of articles) {
+  const english = englishArticles.find(item => item.translationKey === article.id);
+  check(Boolean(english), `Missing English pair: ${article.id}`);
+  if (!english) continue;
+  const heHtml = fs.readFileSync(path.join(root, 'knowledge', article.path, 'index.html'), 'utf8');
+  const enHtml = fs.readFileSync(path.join(root, english.path, 'index.html'), 'utf8');
+  check(heHtml.includes(`hreflang="en" href="https://shai-systems.com/${english.path}/"`), `Missing English hreflang: ${article.id}`);
+  check(enHtml.includes(`hreflang="he-IL" href="https://shai-systems.com/knowledge/${article.path}/"`), `Missing Hebrew hreflang: ${english.id}`);
+}
+
+const hebrewHome = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const englishHome = fs.readFileSync(path.join(root, 'en/index.html'), 'utf8');
+check(hebrewHome.includes('class="hero__knowledge-link" href="/knowledge/"'), 'Hebrew home is missing a first-screen knowledge link');
+check(englishHome.includes('class="hero__knowledge-link" href="/en/knowledge/"'), 'English home is missing a first-screen knowledge link');
+check(englishHome.includes('id="en-hamburger"') && englishHome.includes('id="en-mobile-nav"'), 'English home is missing the mobile menu');
+for (const place of ['גוש דן', 'חיפה', 'כפר שמריהו', 'הרצליה', 'פתח תקווה', 'קיסריה', 'Gush Dan', 'Haifa', 'Kfar Shmaryahu', 'Herzliya', 'Petah Tikva', 'Caesarea']) {
+  check(!hebrewHome.includes(place), `Project location remains in home gallery copy: ${place}`);
 }
 
 const script = fs.readFileSync(path.join(root, 'knowledge/knowledge.js'), 'utf8');
@@ -95,6 +123,9 @@ for (const [query, expected] of [
   ['אודיו', ['/knowledge/audio/']],
   ['מתכון לעוגה', []],
 ]) check(JSON.stringify(topicsFor(query)) === JSON.stringify(expected), `Topic mismatch for "${query}": got ${topicsFor(query)}, expected ${expected}`);
+const englishTopicOptions = [...englishKnowledgeHome.matchAll(/<a id="topic-[^"]+" role="option" href="([^"]+)" data-topic-aliases="([^"]+)">([^<]+)<\/a>/g)].map(([, href, aliases, label]) => ({ href, aliases, label }));
+const englishTopicsFor = query => englishTopicOptions.filter(option => sandbox.__Knowledge.topicMatches(option.label, option.aliases, query)).map(option => option.href);
+check(JSON.stringify(englishTopicsFor('alarm price')) === JSON.stringify(['/en/knowledge/alarms/']), 'English alarm topic must not route to cameras');
 check(!fs.existsSync(path.join(root, 'knowledge/search-index.json')), 'Obsolete article search index still exists');
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');

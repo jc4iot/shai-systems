@@ -90,6 +90,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://shai-systems.com/en/knowledge/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://shai-systems.com/knowledge/cameras/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -116,6 +121,36 @@
   </url>
   <url>
     <loc>https://shai-systems.com/knowledge/audio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/cameras/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/alarms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/smart-home/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/network/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/intercom/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/audio/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -195,7 +230,77 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://shai-systems.com/en/knowledge/cameras/existing-home/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/cameras/coverage/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/cameras/installation-cost/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/alarms/pets/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://shai-systems.com/en/knowledge/alarms/home-in-israel/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/smart-home/wired-or-wireless/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/smart-home/planning-scenes/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/network/safe-room-wifi/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/network/network-outlets/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/intercom/private-gate/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/intercom/apartment-upgrade/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/audio/home-audio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/audio/meeting-room/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/audio/business-zones/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/knowledge/before-closing-walls/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
   </url>

@@ -1437,6 +1437,18 @@ body.lang-en #hero {
   gap: var(--sp-4);
   margin-top: var(--sp-10);
 }
+.hero__knowledge-link {
+  display: inline-flex;
+  margin-top: var(--sp-5);
+  color: var(--gold-lt);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.hero__knowledge-link:hover,
+.hero__knowledge-link:focus-visible { color: var(--cream); }
 
 /* Hero stat strip (replaces old #stats section) */
 .hero__stats {
@@ -1900,6 +1912,7 @@ body[dir="rtl"] .modal__close { right: auto; left: var(--sp-4); }
   .hero__inner .body-lg { margin-left: auto; margin-right: auto; }
   .hero__actions { flex-direction: column; align-items: center; }
   .hero__actions .btn { width: 100%; justify-content: center; }
+  .hero__knowledge-link { justify-content: center; min-height: 44px; align-items: center; }
   .hero__stats { justify-content: center; }
   .hero__stat { padding-inline-end: var(--sp-5); margin-inline-end: var(--sp-5); }
   .nav__phone { display: none; }

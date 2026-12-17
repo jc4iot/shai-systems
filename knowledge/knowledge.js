@@ -16,7 +16,7 @@ const Knowledge = {
   topicMatches(label, aliases, value) {
     const query = this.normalize(value);
     if (!query) return true;
-    const ignored = new Set(['כמה', 'של', 'על', 'עם', 'את', 'או']);
+    const ignored = new Set(['כמה', 'של', 'על', 'עם', 'את', 'או', 'how', 'much', 'the', 'a', 'an', 'of', 'for', 'with', 'and', 'or']);
     const queryTokens = query.split(' ').filter(token => token.length > 1 && !ignored.has(token));
     const haystack = this.normalize(`${label} ${aliases}`);
     return haystack.includes(query) || queryTokens.some(token => haystack.includes(token));
@@ -70,7 +70,8 @@ const Knowledge = {
       const matches = options.filter(option => this.topicMatches(option.textContent, option.dataset.topicAliases, query));
       const shown = query && matches.length ? matches : options;
       options.forEach(option => { option.parentElement.hidden = !shown.includes(option); });
-      status.textContent = query && matches.length ? `נמצאו ${matches.length} תחומים מתאימים.` : '';
+      const isHe = document.documentElement.lang === 'he';
+      status.textContent = query && matches.length ? (isHe ? `נמצאו ${matches.length} תחומים מתאימים.` : `${matches.length} matching ${matches.length === 1 ? 'area' : 'areas'} found.`) : '';
       setActive(-1);
       open();
     };
@@ -119,13 +120,40 @@ const Knowledge = {
       const journey = link.dataset.journey;
       const cards = [...grid.children];
       cards.forEach(card => { card.hidden = !card.dataset.journeys.includes(journey); });
-      title.textContent = `מדריכים ל${journey}`;
+      title.textContent = document.documentElement.lang === 'he' ? `מדריכים ל${journey}` : `Guides for ${journey.toLowerCase()}`;
       reset.hidden = false;
     }));
     reset?.addEventListener('click', () => {
       [...grid.children].forEach(card => { card.hidden = false; });
-      title.textContent = 'כל המדריכים';
+      title.textContent = document.documentElement.lang === 'he' ? 'כל המדריכים' : 'All guides';
       reset.hidden = true;
+    });
+  },
+  initMobileMenu() {
+    const button = document.querySelector('[data-knowledge-menu-button]');
+    const menu = document.querySelector('[data-knowledge-menu]');
+    if (!button || !menu) return;
+    const isHe = document.documentElement.lang === 'he';
+    const close = ({ restoreFocus = false } = {}) => {
+      menu.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', isHe ? 'פתח תפריט' : 'Open menu');
+      if (restoreFocus) button.focus();
+    };
+    const open = () => {
+      menu.classList.add('is-open');
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', isHe ? 'סגור תפריט' : 'Close menu');
+      menu.querySelector('a')?.focus();
+    };
+    button.addEventListener('click', () => menu.classList.contains('is-open') ? close() : open());
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => close()));
+    document.addEventListener('click', event => {
+      if (!menu.classList.contains('is-open') || menu.contains(event.target) || button.contains(event.target)) return;
+      close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.classList.contains('is-open')) close({ restoreFocus: true });
     });
   },
   initArticle() {
@@ -142,7 +170,7 @@ const Knowledge = {
       window.dataLayer.push({ event: 'knowledge_contact_click', article_id: document.body.dataset.knowledgeArticle || 'index', contact_method: link.dataset.knowledgeCta });
     }));
   },
-  init() { this.initTopicPicker(); this.initJourneys(); this.initArticle(); },
+  init() { this.initTopicPicker(); this.initJourneys(); this.initMobileMenu(); this.initArticle(); },
 };
 
 document.addEventListener('DOMContentLoaded', () => Knowledge.init());

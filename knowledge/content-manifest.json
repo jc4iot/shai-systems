@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-17",
   "categories": 6,
   "hebrewArticles": 15,
-  "englishArticles": 1,
+  "englishArticles": 15,
   "paths": [
     "cameras/existing-home",
     "cameras/coverage",
@@ -19,6 +19,20 @@
     "audio/meeting-room",
     "audio/business-zones",
     "before-closing-walls",
-    "en/knowledge/alarms/home-in-israel"
+    "en/knowledge/cameras/existing-home",
+    "en/knowledge/cameras/coverage",
+    "en/knowledge/cameras/installation-cost",
+    "en/knowledge/alarms/pets",
+    "en/knowledge/alarms/home-in-israel",
+    "en/knowledge/smart-home/wired-or-wireless",
+    "en/knowledge/smart-home/planning-scenes",
+    "en/knowledge/network/safe-room-wifi",
+    "en/knowledge/network/network-outlets",
+    "en/knowledge/intercom/private-gate",
+    "en/knowledge/intercom/apartment-upgrade",
+    "en/knowledge/audio/home-audio",
+    "en/knowledge/audio/meeting-room",
+    "en/knowledge/audio/business-zones",
+    "en/knowledge/before-closing-walls"
   ]
 }
