@@ -82,6 +82,7 @@ check(englishKnowledgeHome.includes('href="/knowledge/"') && knowledgeHome.inclu
 check(englishKnowledgeHome.includes('What do you need help with?'), 'Missing English topic picker');
 check(englishKnowledgeHome.includes('Where are you in the process?'), 'Missing English journey heading');
 check(!englishKnowledgeHome.includes('Which area are you interested in?'), 'Old English topic-picker copy remains');
+check((englishKnowledgeHome.match(/<b>View guides<\/b>/g) || []).length === 6, 'English category cards must use the concise View guides label');
 check(/service-footer[\s\S]*href="\/en\/knowledge\/"[\s\S]*Knowledge centre/.test(englishKnowledgeHome), 'English knowledge footer must link to the English index');
 
 for (const article of [...articles, ...englishArticles]) {
