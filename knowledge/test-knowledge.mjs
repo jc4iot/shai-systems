@@ -61,7 +61,8 @@ check((knowledgeHome.match(/איזה תחום עניין אותך\?/g) || []).le
 check(knowledgeHome.includes('aria-label="תחומי מרכז הידע"'), 'Category section must keep an accessible name');
 check(knowledgeHome.includes('באיזה שלב אתם?'), 'Missing approved journey heading');
 check(knowledgeHome.includes('פרויקט עיצוב פנים'), 'Missing interior-design audience cue');
-check(knowledgeHome.includes('href="/knowledge/before-closing-walls/">מה לסגור עם החשמלאי לפני שסוגרים קירות</a>'), 'Missing direct planning link below the picker');
+check(!knowledgeHome.includes('knowledge-planning-link'), 'Standalone planning link remains in the hero');
+check(knowledgeHome.includes('href="/knowledge/before-closing-walls/"') && knowledgeHome.includes('data-journeys="בנייה ושיפוץ"'), 'Planning guide must remain in the guide list and building journey');
 check(knowledgeHome.includes('placeholder="בחרו תחום או התחילו להקליד"'), 'Missing concise topic-picker placeholder');
 check(!knowledgeHome.includes('אפשר לבחור מתוך ששת התחומים.'), 'Redundant initial picker hint remains');
 check(knowledgeHome.includes('data-guide-title') && knowledgeHome.includes('data-guide-reset hidden'), 'Missing journey title/reset controls');
