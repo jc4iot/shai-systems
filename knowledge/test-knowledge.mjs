@@ -41,6 +41,7 @@ for (const relative of generated) {
   check(/class="breadcrumbs/.test(html), `Missing breadcrumbs: ${relative}`);
   check(/class="knowledge-phone" href="tel:0549019815" aria-label="(התקשרו לשי מערכות|Call Shai Smart Systems)"/.test(html), `Missing accessible phone icon: ${relative}`);
   check(!/>054-9019815</.test(html), `Visible phone number remains: ${relative}`);
+  if (relative.startsWith('en/knowledge/')) check(html.includes('<html lang="en" dir="ltr">'), `English page must use lang=en and LTR: ${relative}`);
   if (title) { check(!titles.has(title), `Duplicate title: ${title}`); titles.add(title); }
   if (description) { check(!descriptions.has(description), `Duplicate description: ${description}`); descriptions.add(description); }
   for (const href of html.matchAll(/href="([^"]+)"/g)) {
@@ -78,8 +79,9 @@ check(!knowledgeHome.includes('data-knowledge-search') && !knowledgeHome.include
 check(!/[←→—–]/.test(strip(knowledgeHome)), 'Decorative arrow or long dash remains on knowledge home');
 check(englishKnowledgeHome.includes('lang="en" dir="ltr"'), 'English knowledge home must use LTR');
 check(englishKnowledgeHome.includes('href="/knowledge/"') && knowledgeHome.includes('href="/en/knowledge/"'), 'Knowledge home language links must be reciprocal');
-check(englishKnowledgeHome.includes('Which area are you interested in?'), 'Missing English topic picker');
-check(englishKnowledgeHome.includes('What stage are you at?'), 'Missing English journey heading');
+check(englishKnowledgeHome.includes('What do you need help with?'), 'Missing English topic picker');
+check(englishKnowledgeHome.includes('Where are you in the process?'), 'Missing English journey heading');
+check(!englishKnowledgeHome.includes('Which area are you interested in?'), 'Old English topic-picker copy remains');
 check(/service-footer[\s\S]*href="\/en\/knowledge\/"[\s\S]*Knowledge centre/.test(englishKnowledgeHome), 'English knowledge footer must link to the English index');
 
 for (const article of [...articles, ...englishArticles]) {
@@ -87,6 +89,16 @@ for (const article of [...articles, ...englishArticles]) {
   check(strip(article.body).includes(strip(article.standaloneAnswer)), `Standalone answer is not present verbatim in body: ${article.id}`);
   check(Boolean(article.summary) && Boolean(article.meta), `Missing summary/meta: ${article.id}`);
 }
+
+const englishByKey = new Map(englishArticles.map(article => [article.translationKey, article]));
+const abroadGuide = englishByKey.get('alarms-home-israel');
+check(abroadGuide.body.includes('working way to send the alert') && abroadGuide.body.includes('The right person receives it.'), 'English abroad-alert guide must explain delivery and recipient settings in plain language');
+check(!`${abroadGuide.summary} ${abroadGuide.body}`.includes('working communication path'), 'Old alarm jargon remains in the English guide');
+const existingCameraGuide = englishByKey.get('cameras-existing-home');
+check(existingCameraGuide.body.includes('existing conduit') && existingCameraGuide.body.includes('drilling or surface trunking') && existingCameraGuide.body.includes('cannot show whether a conduit is clear'), 'English finished-home camera guide lost a key condition or photo limitation');
+const shabbatIntercomGuide = englishByKey.get('intercom-private-gate');
+check(shabbatIntercomGuide.body.includes('depends on the gate, the lock and the intercom system') && shabbatIntercomGuide.body.includes('not a halachic ruling'), 'English Shabbat intercom guide lost a technical condition or disclaimer');
+check(!/[—–]/.test(englishArticles.map(article => `${article.title} ${article.meta} ${article.summary} ${article.body} ${article.cta}`).join(' ')), 'Long dash remains in English knowledge copy');
 
 for (const article of articles) {
   const english = englishArticles.find(item => item.translationKey === article.id);

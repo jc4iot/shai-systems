@@ -71,7 +71,11 @@ const Knowledge = {
       const shown = query && matches.length ? matches : options;
       options.forEach(option => { option.parentElement.hidden = !shown.includes(option); });
       const isHe = document.documentElement.lang === 'he';
-      status.textContent = query && matches.length ? (isHe ? `נמצאו ${matches.length} תחומים מתאימים.` : `${matches.length} matching ${matches.length === 1 ? 'area' : 'areas'} found.`) : '';
+      status.textContent = query
+        ? (matches.length
+          ? (isHe ? `נמצאו ${matches.length} תחומים מתאימים.` : `${matches.length} ${matches.length === 1 ? 'topic matches' : 'topics match'}.`)
+          : (isHe ? '' : 'No exact match. Choose a topic from the list.'))
+        : '';
       setActive(-1);
       open();
     };
@@ -120,7 +124,15 @@ const Knowledge = {
       const journey = link.dataset.journey;
       const cards = [...grid.children];
       cards.forEach(card => { card.hidden = !card.dataset.journeys.includes(journey); });
-      title.textContent = document.documentElement.lang === 'he' ? `מדריכים ל${journey}` : `Guides for ${journey.toLowerCase()}`;
+      if (document.documentElement.lang === 'he') title.textContent = `מדריכים ל${journey}`;
+      else {
+        const journeyTitles = {
+          'Building and renovating': 'Guides for building and renovation',
+          'Choosing and upgrading': 'Guides for choosing or upgrading a system',
+          'Existing system': 'Guides for an existing system',
+        };
+        title.textContent = journeyTitles[journey] || 'Guides for this stage';
+      }
       reset.hidden = false;
     }));
     reset?.addEventListener('click', () => {
