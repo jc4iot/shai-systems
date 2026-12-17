@@ -42,7 +42,7 @@ function sharedHead({ title, description, canonical, lang = 'he', alternate }) {
   <link rel="stylesheet" href="/style.css?v=20261210b" />
   <link rel="stylesheet" href="/knowledge/knowledge.css?v=20261217f" />
   <script defer src="/contact-events.js?v=20261210a"></script>
-  <script defer src="/knowledge/knowledge.js?v=20261217e"></script>`;
+  <script defer src="/knowledge/knowledge.js?v=20261217g"></script>`;
 }
 
 function header(lang = 'he', languageHref = null) {

@@ -29,7 +29,33 @@ const Knowledge = {
     const options = [...list.querySelectorAll('[role="option"]')];
     const status = picker.querySelector('[data-topic-status]');
     let active = -1;
-    const open = () => { list.hidden = false; input.setAttribute('aria-expanded', 'true'); };
+    let pickerHistoryActive = false;
+    let actionAfterClose = null;
+    const closeVisual = () => {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+    };
+    const finishClose = () => {
+      pickerHistoryActive = false;
+      closeVisual();
+      const action = actionAfterClose;
+      actionAfterClose = null;
+      action?.();
+    };
+    const close = action => {
+      actionAfterClose = action || null;
+      if (pickerHistoryActive) history.back();
+      else finishClose();
+    };
+    const open = () => {
+      if (list.hidden && !pickerHistoryActive) {
+        history.pushState({ ...history.state, knowledgeTopicPicker: true }, '', location.href);
+        pickerHistoryActive = true;
+      }
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    };
     const setActive = index => {
       const visible = options.filter(option => !option.parentElement.hidden);
       active = visible.length ? (index + visible.length) % visible.length : -1;
@@ -61,16 +87,27 @@ const Knowledge = {
         event.preventDefault();
         visible[active].click();
       } else if (event.key === 'Escape') {
-        list.hidden = true;
-        input.setAttribute('aria-expanded', 'false');
-        setActive(-1);
+        close();
       }
+    });
+    options.forEach(option => option.addEventListener('click', event => {
+      event.preventDefault();
+      const destination = option.href;
+      close(() => location.assign(destination));
+    }));
+    window.addEventListener('popstate', () => {
+      if (pickerHistoryActive) finishClose();
     });
     document.addEventListener('click', event => {
       if (picker.contains(event.target)) return;
-      list.hidden = true;
-      input.setAttribute('aria-expanded', 'false');
-      setActive(-1);
+      const link = event.target.closest('a[href]');
+      if (pickerHistoryActive && link) {
+        event.preventDefault();
+        const destination = link.href;
+        close(() => location.assign(destination));
+        return;
+      }
+      close();
     });
   },
   initJourneys() {

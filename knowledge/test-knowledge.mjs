@@ -79,6 +79,8 @@ for (const article of [...articles, ...englishArticles]) {
 }
 
 const script = fs.readFileSync(path.join(root, 'knowledge/knowledge.js'), 'utf8');
+check(script.includes('history.pushState') && script.includes("addEventListener('popstate'"), 'Topic picker must integrate with browser Back history');
+check(script.includes('close(() => location.assign(destination))'), 'Topic selection must consume picker history before navigation');
 const sandbox = { document: { addEventListener() {} }, console };
 vm.createContext(sandbox);
 vm.runInContext(`${script}\n;globalThis.__Knowledge = Knowledge;`, sandbox);
