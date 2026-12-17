@@ -34,6 +34,19 @@ const Knowledge = {
     const title = this.normalize(item.t);
     const summary = this.normalize(item.s);
     const aliases = item.a.map(alias => this.normalize(alias));
+    const category = this.normalize(item.c);
+    const domainRules = [
+      { terms: ['מצלמה', 'מצלמות'], category: 'מצלמות אבטחה' },
+      { terms: ['אזעקה', 'אזעקות'], category: 'אזעקות וגילוי' },
+      { terms: ['אינטרקום'], category: 'אינטרקום ובקרת כניסה' },
+      { terms: ['וייפיי', 'אינטרנט', 'wi fi'], category: 'תקשורת ורשת' },
+      { terms: ['בית חכם', 'חשמל חכם'], category: 'בית חכם' },
+      { terms: ['אודיו', 'רמקול', 'רמקולים', 'מוזיקה'], category: 'אודיו ומולטימדיה' },
+    ];
+    const requestedDomain = domainRules.find(rule => rule.terms.some(term => normalized.includes(term)));
+    if (requestedDomain && category !== this.normalize(requestedDomain.category)) return 0;
+    const priceTerms = ['מחיר', 'עלות', 'עולה'];
+    if (priceTerms.some(term => normalized.includes(term)) && !priceTerms.some(term => title.includes(term) || aliases.some(alias => alias.includes(term)))) return 0;
     let score = aliases.includes(normalized) ? 120 : 0;
     if (title === normalized) score += 140;
     if (title.includes(normalized)) score += 55;
@@ -52,10 +65,10 @@ const Knowledge = {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: count ? 'knowledge_search' : 'knowledge_no_results', query_length: query.length, result_count: count });
     if (!count) {
-      container.innerHTML = `<div class="knowledge-empty"><h3>לא מצאנו מדריך שמתאים לשאלה הזו</h3><p>אפשר לעבור אל <a href="#categories-title">ששת המדורים</a> או <a href="/#contact">לשלוח לנו שאלה</a>.</p></div>`;
+      container.innerHTML = `<div class="knowledge-empty"><h3>לא מצאנו מדריך שעונה בדיוק על השאלה</h3><p>אפשר לבחור <a href="#categories-title">תחום שמעניין אתכם</a> או <a href="/#contact">לשאול אותנו ישירות</a>.</p></div>`;
       return;
     }
-    container.innerHTML = `<p class="knowledge-results-count">נמצאו ${count} מדריכים</p><div class="knowledge-result-list">${results.map(({ item }) => `<a href="${item.u}"><span>${item.c}</span><strong>${item.t}</strong><p>${item.s}</p></a>`).join('')}</div>`;
+    container.innerHTML = `<p class="knowledge-results-count">מצאנו ${count} מדריכים</p><div class="knowledge-result-list">${results.map(({ item }) => `<a href="${item.u}"><span>${item.c}</span><strong>${item.t}</strong><p>${item.s}</p></a>`).join('')}</div>`;
   },
   initSearch() {
     const form = document.querySelector('[data-knowledge-search]');
@@ -66,8 +79,8 @@ const Knowledge = {
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const query = input.value.trim();
-      if (!query) { results.innerHTML = '<p class="knowledge-empty">כתבו שאלה כדי להתחיל.</p>'; return; }
-      results.innerHTML = '<p class="knowledge-loading">מחפשים במדריכים…</p>';
+      if (!query) { results.innerHTML = '<p class="knowledge-empty">כתבו שאלה כדי שנוכל לחפש מדריך מתאים.</p>'; return; }
+      results.innerHTML = '<p class="knowledge-loading">רגע, בודקים במדריכים…</p>';
       try {
         const index = await this.load();
         const ranked = index.map(item => ({ item, score: this.score(item, query) })).filter(result => result.score >= 20).sort((a, b) => b.score - a.score).slice(0, 5);
@@ -85,7 +98,7 @@ const Knowledge = {
       const journey = link.dataset.journey;
       const cards = [...grid.children];
       cards.forEach(card => { card.hidden = !card.dataset.journeys.includes(journey); });
-      status.textContent = `מוצגים מדריכים למסלול: ${journey}. לחזרה לכל המדריכים, רעננו את העמוד.`;
+      status.textContent = `המדריכים שמתאימים לשלב: ${journey}`;
     }));
   },
   initArticle() {

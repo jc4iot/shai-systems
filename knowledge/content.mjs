@@ -80,7 +80,7 @@ export const articles = [
       <section><h2>חלון פתוח לחתול הוא שאלה אחרת</h2><p>כאשר משאירים חלון פתוח, צריך להחליט איזה אירוע רוצים לזהות: פתיחה של החלון, מעבר דרך הפתח או תנועה בחדר. הפתרון האפשרי תלוי בסוג החלון, במרווח שנשאר ובגלאים שהמערכת תומכת בהם. אין הגדרה אחת שמתאימה לכל חלון ולכל מערכת.</p></section>
       <section><h2>שאלות שכדאי לענות עליהן לפני בחירת ציוד</h2><ul class="knowledge-list"><li>אילו פתחים נשארים פתוחים ובאילו שעות?</li><li>באילו חדרים חיית המחמד מסתובבת כשהמערכת דרוכה?</li><li>האם רוצים דריכה מלאה כשאין איש בבית ודריכה חלקית בלילה?</li><li>מי מקבל התרעה ומה הוא אמור לעשות בעקבותיה?</li></ul></section>
       <section><h2>בדיקת דגם ותנאי התקנה</h2><p>יצרנים מגדירים לכל גלאי תנאי התקנה וגבולות שימוש משלו. לדוגמה, Bosch מציינת שעמידות לחיות מחמד תלויה בדגם ובהנחיות התקנה. לכן בודקים את התיעוד של הגלאי שנבחר ולא מסתמכים על תיאור כללי של ״גלאי לחיות״.</p></section>`,
-    related: ['alarms-home-israel', 'before-closing-walls'], sources: [{label:'Bosch - מדריך תכנון לגלאים עם חסינות לחיות מחמד',url:'https://resources-boschsecurity-cdn.azureedge.net/public/documents/Legacy_PIR_Pet_Friendly_Selection_Guide_enUS_769758859.pdf'}], disclaimer,
+    related: ['alarms-home-israel', 'before-closing-walls'], sources: [{label:'Bosch: מדריך תכנון לגלאים עם חסינות לחיות מחמד',url:'https://resources-boschsecurity-cdn.azureedge.net/public/documents/Legacy_PIR_Pet_Friendly_Selection_Guide_enUS_769758859.pdf'}], disclaimer,
   },
   {
     id: 'alarms-home-israel', path: 'alarms/home-in-israel', category: 'alarms', journeys: ['בחירה ושדרוג', 'מערכת קיימת'],
@@ -101,7 +101,7 @@ export const articles = [
   },
   {
     id: 'smart-wired-wireless', path: 'smart-home/wired-or-wireless', category: 'smart-home', journeys: ['בנייה ושיפוץ', 'בחירה ושדרוג'],
-    title: 'בית חכם קווי או אלחוטי - מה מתאים לבית שלכם?',
+    title: 'בית חכם קווי או אלחוטי: מה מתאים לבית שלכם?',
     meta: 'השוואה בין בית חכם קווי לאלחוטי לפי שלב הבנייה, החיווט, גודל הבית, מספר הקומות והאפשרות להרחיב בעתיד.',
     summary: 'בבנייה אפשר לתכנן תקשורת קווית מראש. בבית קיים מערכת אלחוטית עשויה לאפשר התחלה הדרגתית, אך ההתאמה תלויה בחיווט ובכיסוי בין נקודות השליטה.',
     aliases: ['בית חכם קווי או אלחוטי', 'בית חכם בבית קיים', 'בית חכם בכמה קומות', 'להוסיף תריסים חכמים בהדרגה'],
@@ -113,7 +113,7 @@ export const articles = [
       <section><h2>מה בודקים בבית רב־קומתי</h2><p>בבית רב־קומתי צריך לבדוק שפקודות מערכת הבית החכם האלחוטית מגיעות באופן אמין לכל נקודת שליטה. לפי המבנה והמערכת ייתכן שיידרש רכיב להרחבת הטווח, והשם והייעוד שלו משתנים בין יצרנים.</p><p>קירות, מרחקים ומיקום רכיבי השליטה משפיעים על התקשורת. בדיקה של Wi-Fi למחשב אינה בהכרח בדיקה של רשת הבית החכם, משום שהמערכות עשויות להשתמש בטכנולוגיות שונות.</p></section>
       <section><h2>השוואה לפי מצב הפרויקט</h2><table class="knowledge-table"><thead><tr><th>מצב</th><th>מה כדאי לברר</th></tr></thead><tbody><tr><td>בנייה חדשה</td><td>מסלול תקשורת בין לוחות, קומות ונקודות שליטה</td></tr><tr><td>בית קיים</td><td>החיווט בקופסאות והתאמת הרכיבים להוספה הדרגתית</td></tr><tr><td>בית גדול</td><td>טווח ואמינות הפקודות בכל נקודה</td></tr><tr><td>הרחבה עתידית</td><td>אילו רכיבים ותרחישים אפשר להוסיף במערכת שנבחרה</td></tr></tbody></table></section>
       <section><h2>החלטה לפי השימוש, לא לפי תווית</h2><p>רשמו אילו פעולות חשובות עכשיו ומה תרצו להוסיף בעתיד: תריסים, תאורה, מיזוג או תרחישים. אחר כך בודקים איזו ארכיטקטורה תומכת בכך בבית המסוים ומה יקרה אם רכיב תקשורת אינו זמין.</p></section>`,
-    related: ['smart-planning-scenes', 'before-closing-walls', 'network-outlets'], sources: [{label:'KNX - תקשורת RF במערכות KNX',url:'https://knx.org/news/knx-rf-multi-next-generation-knx-rf-standard'},{label:'Lutron - טווח והרחבת מערכת Caséta',url:'https://support.lutron.com/us/en/product/casetawireless/article/product-selection/what-is-the-range-of-a-caseta-system'}], disclaimer,
+    related: ['smart-planning-scenes', 'before-closing-walls', 'network-outlets'], sources: [{label:'KNX: תקשורת RF במערכות KNX',url:'https://knx.org/news/knx-rf-multi-next-generation-knx-rf-standard'},{label:'Lutron: טווח והרחבת מערכת Caséta',url:'https://support.lutron.com/us/en/product/casetawireless/article/product-selection/what-is-the-range-of-a-caseta-system'}], disclaimer,
   },
   {
     id: 'smart-planning-scenes', path: 'smart-home/planning-scenes', category: 'smart-home', journeys: ['בנייה ושיפוץ'],
@@ -133,7 +133,7 @@ export const articles = [
   },
   {
     id: 'network-safe-room', path: 'network/safe-room-wifi', category: 'network', journeys: ['בחירה ושדרוג', 'מערכת קיימת'],
-    title: 'האינטרנט מצוין בסלון אבל נתקע בממ״ד - מה האפשרויות?',
+    title: 'האינטרנט מצוין בסלון אבל נתקע בממ״ד. מה האפשרויות?',
     meta: 'מה בודקים כש-Wi-Fi חלש בממ״ד, ומה ההבדל בין נקודת גישה שמחוברת בכבל לבין מגדיל טווח אלחוטי.',
     summary: 'אם יש בממ״ד נקודת רשת פעילה, אפשר לבחון נקודת גישה שמחוברת בכבל ומשדרת Wi-Fi בחדר. בלי נקודת רשת, מגדיל טווח צריך לעמוד במקום שבו עדיין קיימת קליטה טובה.',
     aliases: ['הזום נתקע בממד', 'אין וייפיי בממ״ד', 'אינטרנט חלש בממד', 'נקודת גישה בממד', 'מגדיל טווח לממד'],
@@ -193,11 +193,11 @@ export const articles = [
       <section><h2>מערכת דו־גידית עשויה לשמר חיווט מתאים</h2><p>לא תמיד חייבים להחליף את כל החיווט. קיימות מערכות וידאו דו־גידיות שמיועדות לשדרוג בניינים תוך שימוש חוזר בחיווט מתאים. ההתאמה תלויה בסוג הכבל, במצבו, באורכים ובמבנה המערכת, ולכן אין להבטיח שימור לפני בדיקה.</p></section>
       <section><h2>מה פירוש PoE באינטרקום IP</h2><p>ביחידת אינטרקום IP שתומכת ב־PoE, כבל הרשת מעביר גם תקשורת וגם הזנת חשמל כאשר הוא מחובר לציוד הזנה תואם. זה אינו אומר שכל כבל ישן מתאים לרשת או שכל יחידה תומכת ב־PoE.</p></section>
       <section><h2>מה ועד הבית צריך להכין לבדיקה</h2><ul class="knowledge-list"><li>תמונה של פנל הכניסה ושל יחידה טיפוסית בדירה.</li><li>שם יצרן ודגם אם הם מופיעים על הציוד.</li><li>מספר הדירות והכניסות שצריך לשרת.</li><li>תיאור תקלות קיימות והדרישות החדשות, למשל וידאו או פתיחה מהטלפון.</li></ul></section>`,
-    related: ['intercom-private-gate', 'before-closing-walls'], sources: [{label:'Hikvision - סקירת מערכות אינטרקום IP ודו־גידיות',url:'https://www.hikvision.com/content/dam/hikvision/usa/marketing/materials/brochures/21-intercom-brochure.pdf'}], disclaimer,
+    related: ['intercom-private-gate', 'before-closing-walls'], sources: [{label:'Hikvision: סקירת מערכות אינטרקום IP ודו־גידיות',url:'https://www.hikvision.com/content/dam/hikvision/usa/marketing/materials/brochures/21-intercom-brochure.pdf'}], disclaimer,
   },
   {
     id: 'audio-home', path: 'audio/home-audio', category: 'audio', journeys: ['בנייה ושיפוץ', 'בחירה ושדרוג'],
-    title: 'רוצים מוזיקה בסלון ובמרפסת - מה מכינים לפני שסוגרים גבס?',
+    title: 'רוצים מוזיקה בסלון ובמרפסת. מה מכינים לפני שסוגרים גבס?',
     meta: 'תכנון אודיו לבית לפני סגירת גבס: אזורי שמע, רמקולים, סאב־וופר, שליטה בעוצמה ומקורות נפרדים לסלון ולמרפסת.',
     summary: 'מסמנים איפה יושבים ואיפה רוצים לשמוע. עוצמה נפרדת מאפשרת להנמיך אזור, ומקור שמע נפרד נדרש כדי לנגן מוזיקה שונה במקביל.',
     aliases: ['אודיו לפני סגירת גבס', 'רמקולים בסלון ובמרפסת', 'מוזיקה שונה בשני חדרים', 'איפה לשים סאב וופר', 'רמקולים בתקרה'],

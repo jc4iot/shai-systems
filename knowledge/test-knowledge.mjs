@@ -35,6 +35,8 @@ for (const relative of generated) {
   check(/<link rel="canonical" href="https:\/\/shai-systems\.com\//.test(html), `Missing canonical: ${relative}`);
   check(/application\/ld\+json/.test(html), `Missing structured data: ${relative}`);
   check(/class="breadcrumbs/.test(html), `Missing breadcrumbs: ${relative}`);
+  check(/class="knowledge-phone" href="tel:0549019815" aria-label="(התקשרו לשי מערכות|Call Shai Smart Systems)"/.test(html), `Missing accessible phone icon: ${relative}`);
+  check(!/>054-9019815</.test(html), `Visible phone number remains: ${relative}`);
   if (title) { check(!titles.has(title), `Duplicate title: ${title}`); titles.add(title); }
   if (description) { check(!descriptions.has(description), `Duplicate description: ${description}`); descriptions.add(description); }
   for (const href of html.matchAll(/href="([^"]+)"/g)) {
@@ -46,6 +48,16 @@ for (const relative of generated) {
     check(fs.existsSync(target), `Broken internal link in ${relative}: ${url}`);
   }
 }
+
+const knowledgeHome = fs.readFileSync(path.join(root, 'knowledge/index.html'), 'utf8');
+check(knowledgeHome.indexOf('id="categories-title"') < knowledgeHome.indexOf('id="journeys-title"'), 'Categories must appear before journey stages');
+for (const phrase of ['חיפוש מקומי באתר', 'החיפוש פועל בדפדפן', 'כתבו את השאלה', 'עיון לפי מערכת', 'שלושה מסלולים לאותם מדריכים']) {
+  check(!knowledgeHome.includes(phrase), `Removed microcopy is still visible: ${phrase}`);
+}
+check(knowledgeHome.includes('איזה תחום עניין אותך?'), 'Missing approved category heading');
+check(knowledgeHome.includes('באיזה שלב אתם?'), 'Missing approved journey heading');
+check(knowledgeHome.includes('פרויקט עיצוב פנים'), 'Missing interior-design audience cue');
+check(!/[←→—–]/.test(strip(knowledgeHome)), 'Decorative arrow or long dash remains on knowledge home');
 
 for (const article of [...articles, ...englishArticles]) {
   check(Boolean(article.standaloneQuestion), `Missing standalone question: ${article.id}`);
@@ -62,11 +74,16 @@ const search = query => searchIndex.map(item => ({ item, score: sandbox.__Knowle
 const searches = [
   ['מצלמות בלי לחצוב', '/knowledge/cameras/existing-home/'],
   ['בלי תעלות על הקיר', '/knowledge/cameras/existing-home/'],
+  ['כמה עולה אזעקה', null],
+  ['מחיר אזעקה', null],
+  ['מצלמות לילה', '/knowledge/cameras/coverage/'],
   ['הזום נתקע בממד', '/knowledge/network/safe-room-wifi/'],
   ['אין וייפיי בממ״ד', '/knowledge/network/safe-room-wifi/'],
+  ['Wi-Fi בממ״ד', '/knowledge/network/safe-room-wifi/'],
   ['מה להכין לפני הטיח', '/knowledge/before-closing-walls/'],
   ['אזעקה כשאני בחול', '/knowledge/alarms/home-in-israel/'],
   ['ועד בית אינטרקום ישן', '/knowledge/intercom/apartment-upgrade/'],
+  ['אינטרקום בשבת', '/knowledge/intercom/private-gate/'],
   ['להנמיך מוזיקה בחוץ', '/knowledge/audio/business-zones/'],
   ['תרחיש יציאה מהבית', '/knowledge/smart-home/planning-scenes/'],
   ['מתכון לעוגת שוקולד', null],
