@@ -52,15 +52,21 @@ for (const relative of generated) {
 const knowledgeHome = fs.readFileSync(path.join(root, 'knowledge/index.html'), 'utf8');
 check(knowledgeHome.indexOf('data-topic-picker') > knowledgeHome.indexOf('<h1>'), 'Topic picker must follow the page H1');
 check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('knowledge-hero__lead'), 'Topic picker must precede the supporting hero copy');
-check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('id="categories-title"'), 'Topic picker must precede category navigation');
-check(knowledgeHome.indexOf('id="categories-title"') < knowledgeHome.indexOf('id="journeys-title"'), 'Categories must appear before journey stages');
+check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('knowledge-category-grid'), 'Topic picker must precede category navigation');
+check(knowledgeHome.indexOf('knowledge-category-grid') < knowledgeHome.indexOf('id="journeys-title"'), 'Categories must appear before journey stages');
 for (const phrase of ['חיפוש מקומי באתר', 'החיפוש פועל בדפדפן', 'כתבו את השאלה', 'עיון לפי מערכת', 'שלושה מסלולים לאותם מדריכים']) {
   check(!knowledgeHome.includes(phrase), `Removed microcopy is still visible: ${phrase}`);
 }
-check(knowledgeHome.includes('איזה תחום עניין אותך?'), 'Missing approved category heading');
+check((knowledgeHome.match(/איזה תחום עניין אותך\?/g) || []).length === 1, 'Topic question must appear exactly once');
+check(knowledgeHome.includes('aria-label="תחומי מרכז הידע"'), 'Category section must keep an accessible name');
 check(knowledgeHome.includes('באיזה שלב אתם?'), 'Missing approved journey heading');
 check(knowledgeHome.includes('פרויקט עיצוב פנים'), 'Missing interior-design audience cue');
-check(knowledgeHome.includes('על איזה נושא אתם מתעניינים?'), 'Missing topic picker label');
+check(knowledgeHome.includes('href="/knowledge/before-closing-walls/">מה לסגור עם החשמלאי לפני שסוגרים קירות</a>'), 'Missing direct planning link below the picker');
+check(knowledgeHome.includes('placeholder="בחרו תחום או התחילו להקליד"'), 'Missing concise topic-picker placeholder');
+check(!knowledgeHome.includes('אפשר לבחור מתוך ששת התחומים.'), 'Redundant initial picker hint remains');
+check(knowledgeHome.includes('data-guide-title') && knowledgeHome.includes('data-guide-reset hidden'), 'Missing journey title/reset controls');
+check(!knowledgeHome.includes('knowledge-card__link') && !knowledgeHome.includes('>לקריאה</a>'), 'Guide cards still contain a duplicate reading link');
+check(/<a class="knowledge-card" href="\/knowledge\/[^"]+\/"/.test(knowledgeHome), 'Guide card is not a single link target');
 check(knowledgeHome.includes('role="combobox"') && knowledgeHome.includes('role="listbox"'), 'Missing accessible topic picker roles');
 check(!knowledgeHome.includes('data-knowledge-search') && !knowledgeHome.includes('search-index.json'), 'Article search remains on the knowledge home');
 check(!/[←→—–]/.test(strip(knowledgeHome)), 'Decorative arrow or long dash remains on knowledge home');

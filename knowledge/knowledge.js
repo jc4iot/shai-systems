@@ -44,7 +44,7 @@ const Knowledge = {
       const matches = options.filter(option => this.topicMatches(option.textContent, option.dataset.topicAliases, query));
       const shown = query && matches.length ? matches : options;
       options.forEach(option => { option.parentElement.hidden = !shown.includes(option); });
-      status.textContent = query && matches.length ? `נמצאו ${matches.length} תחומים מתאימים.` : 'בחרו אחד מששת התחומים.';
+      status.textContent = query && matches.length ? `נמצאו ${matches.length} תחומים מתאימים.` : '';
       setActive(-1);
       open();
     };
@@ -76,13 +76,20 @@ const Knowledge = {
   initJourneys() {
     const grid = document.querySelector('[data-guide-grid]');
     if (!grid) return;
-    const status = document.querySelector('[data-guide-filter-status]');
+    const title = document.querySelector('[data-guide-title]');
+    const reset = document.querySelector('[data-guide-reset]');
     document.querySelectorAll('[data-journey]').forEach(link => link.addEventListener('click', () => {
       const journey = link.dataset.journey;
       const cards = [...grid.children];
       cards.forEach(card => { card.hidden = !card.dataset.journeys.includes(journey); });
-      status.textContent = `המדריכים שמתאימים לשלב: ${journey}`;
+      title.textContent = `מדריכים ל${journey}`;
+      reset.hidden = false;
     }));
+    reset?.addEventListener('click', () => {
+      [...grid.children].forEach(card => { card.hidden = false; });
+      title.textContent = 'כל המדריכים';
+      reset.hidden = true;
+    });
   },
   initArticle() {
     const toc = document.querySelector('[data-article-toc]');
