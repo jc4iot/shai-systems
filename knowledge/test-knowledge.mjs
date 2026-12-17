@@ -50,6 +50,9 @@ for (const relative of generated) {
 }
 
 const knowledgeHome = fs.readFileSync(path.join(root, 'knowledge/index.html'), 'utf8');
+check(knowledgeHome.indexOf('data-topic-picker') > knowledgeHome.indexOf('<h1>'), 'Topic picker must follow the page H1');
+check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('knowledge-hero__lead'), 'Topic picker must precede the supporting hero copy');
+check(knowledgeHome.indexOf('data-topic-picker') < knowledgeHome.indexOf('id="categories-title"'), 'Topic picker must precede category navigation');
 check(knowledgeHome.indexOf('id="categories-title"') < knowledgeHome.indexOf('id="journeys-title"'), 'Categories must appear before journey stages');
 for (const phrase of ['חיפוש מקומי באתר', 'החיפוש פועל בדפדפן', 'כתבו את השאלה', 'עיון לפי מערכת', 'שלושה מסלולים לאותם מדריכים']) {
   check(!knowledgeHome.includes(phrase), `Removed microcopy is still visible: ${phrase}`);
