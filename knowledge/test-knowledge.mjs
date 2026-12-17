@@ -80,6 +80,7 @@ check(englishKnowledgeHome.includes('lang="en" dir="ltr"'), 'English knowledge h
 check(englishKnowledgeHome.includes('href="/knowledge/"') && knowledgeHome.includes('href="/en/knowledge/"'), 'Knowledge home language links must be reciprocal');
 check(englishKnowledgeHome.includes('Which area are you interested in?'), 'Missing English topic picker');
 check(englishKnowledgeHome.includes('What stage are you at?'), 'Missing English journey heading');
+check(/service-footer[\s\S]*href="\/en\/knowledge\/"[\s\S]*Knowledge centre/.test(englishKnowledgeHome), 'English knowledge footer must link to the English index');
 
 for (const article of [...articles, ...englishArticles]) {
   check(Boolean(article.standaloneQuestion), `Missing standalone question: ${article.id}`);

@@ -107,7 +107,7 @@ function mainIndex(lang = 'he') {
     <section class="section section--alt" aria-label="${isHe ? 'תחומי מרכז הידע' : 'Knowledge centre areas'}"><div class="container"><div class="knowledge-category-grid">${localCategories.map(category => `<a class="knowledge-category" href="${isHe ? `/knowledge/${category.path}/` : `/en/knowledge/${category.path}/`}"><h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.description)}</p><b>${isHe ? 'למדריכים בתחום' : 'View guides in this area'}</b></a>`).join('')}</div></div></section>
     <section class="section section--white" aria-labelledby="journeys-title"><div class="container"><div class="section-header section-header--stacked"><h2 class="heading-lg" id="journeys-title">${isHe ? 'באיזה שלב אתם?' : 'What stage are you at?'}</h2></div><div class="knowledge-journeys">${journeys}</div></div></section>
     <section id="all-guides" class="section section--white" aria-labelledby="all-guides-title"><div class="container"><div class="section-header section-header--stacked"><h2 class="heading-lg" id="all-guides-title" data-guide-title>${isHe ? 'כל המדריכים' : 'All guides'}</h2><a class="knowledge-guide-reset" href="#all-guides" data-guide-reset hidden>${isHe ? 'הצגת כל המדריכים' : 'Show all guides'}</a></div><div class="knowledge-card-grid" data-guide-grid>${localArticles.map(article => guideCard(article, lang)).join('')}</div></div></section>
-  </main>${footer()}</body></html>`;
+  </main>${footer(lang)}</body></html>`;
 }
 
 function categoryPage(category, lang = 'he') {
