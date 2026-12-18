@@ -888,6 +888,10 @@ body.lang-en .faq-item__q { text-align: left; }
 .service-copy p { color: var(--cream-soft); }
 .service-copy p a { text-decoration: underline; text-underline-offset: .15em; }
 .service-copy p + p { margin-top: var(--sp-4); }
+.service-guide-links { display: grid; gap: var(--sp-3); }
+.service-guide-links a { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--gold-lt); font-weight: 700; }
+.service-guide-links a:hover,
+.service-guide-links a:focus-visible { border-color: var(--gold); color: var(--cream); outline: 3px solid rgba(184,150,90,.28); outline-offset: 2px; }
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1420,6 +1424,21 @@ body.lang-en #hero {
     radial-gradient(ellipse 70% 55% at 15% 15%, rgba(158,138,99,.16), transparent 60%),
     url('images/hero-lifestyle.webp') center/cover no-repeat,
     var(--bg);
+}
+@media (max-width: 700px) {
+  #hero {
+    background-image:
+      linear-gradient(to right, rgba(12,13,15,.48) 0%, rgba(12,13,15,.78) 45%, rgba(12,13,15,.94) 100%),
+      url('images/hero-lifestyle-mobile.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  body.lang-en #hero {
+    background-image:
+      linear-gradient(to left, rgba(12,13,15,.48) 0%, rgba(12,13,15,.78) 45%, rgba(12,13,15,.94) 100%),
+      url('images/hero-lifestyle-mobile.jpg');
+  }
 }
 .hero__inner {
   display: grid;

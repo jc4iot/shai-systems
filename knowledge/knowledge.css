@@ -76,6 +76,9 @@
 .knowledge-disclaimer p { margin: 0; font-size: var(--text-sm); }
 .knowledge-cta { padding: var(--sp-8); border-radius: var(--r-md); background: var(--surface); }
 .knowledge-cta h2 { margin-top: var(--sp-3); }
+.knowledge-cta .btn--outline { border-color: var(--gold-lt); color: var(--cream); }
+.knowledge-cta .btn--outline:hover,
+.knowledge-cta .btn--outline:focus-visible { border-color: var(--cream); background: var(--cream); color: var(--bg); outline: 3px solid rgba(239,220,183,.34); outline-offset: 2px; }
 .knowledge-related-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--sp-4); margin-top: var(--sp-5); }
 .knowledge-related-grid a { display: block; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-md); text-decoration: none; }
 .knowledge-related-grid strong { display: block; color: var(--cream); }
