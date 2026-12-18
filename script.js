@@ -263,17 +263,28 @@ const Lang = {
 
   _updateUI(lang) {
     const isHe = lang === 'he';
-    document.getElementById('btn-he')
-      ?.classList.toggle('is-active', isHe);
-    document.getElementById('btn-en')
-      ?.classList.toggle('is-active', !isHe);
-    document.getElementById('btn-he')
-      ?.setAttribute('aria-pressed', isHe);
+    const btnHe = document.getElementById('btn-he');
     const btnEn = document.getElementById('btn-en');
+
+    btnHe?.classList.toggle('is-active', isHe);
+    btnEn?.classList.toggle('is-active', !isHe);
+
+    if (btnHe?.tagName === 'A') {
+      btnHe.removeAttribute('aria-pressed');
+      btnHe.toggleAttribute('aria-current', isHe);
+      if (isHe) btnHe.setAttribute('aria-current', 'page');
+    } else {
+      btnHe?.setAttribute('aria-pressed', isHe);
+      btnHe?.removeAttribute('aria-current');
+    }
+
     if (btnEn?.tagName === 'A') {
       btnEn.removeAttribute('aria-pressed');
+      btnEn.toggleAttribute('aria-current', !isHe);
+      if (!isHe) btnEn.setAttribute('aria-current', 'page');
     } else {
       btnEn?.setAttribute('aria-pressed', !isHe);
+      btnEn?.removeAttribute('aria-current');
     }
 
     // Skip link text
