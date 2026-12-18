@@ -216,10 +216,10 @@ const Lang = {
       btnEn.addEventListener('click', () => this.set('en'));
     }
 
-    // Default is Hebrew, unless the URL explicitly requests English
-    // (keeps /?lang=en honest for the hreflang="en" tag in <head>)
+    // The dedicated /en/ page is English; the root remains Hebrew unless
+    // its legacy query parameter explicitly requests English.
     const params = new URLSearchParams(window.location.search);
-    const initialLang = params.get('lang') === 'en' ? 'en' : 'he';
+    const initialLang = window.location.pathname.startsWith('/en/') || params.get('lang') === 'en' ? 'en' : 'he';
 
     state.lang = initialLang;
     document.documentElement.lang = initialLang;
