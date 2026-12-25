@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, categories, articles } from './content.mjs';
 import { englishCategories, englishArticles } from './content-en.mjs';
+import { analyticsScriptTag, contactEventsVersion, knowledgeScriptVersion } from '../scripts/analytics-config.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const allArticles = [...articles, ...englishArticles];
@@ -44,8 +45,9 @@ function sharedHead({ title, description, canonical, lang = 'he', alternate }) {
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="stylesheet" href="/style.css?v=20261218a" />
   <link rel="stylesheet" href="/knowledge/knowledge.css?v=20261218a" />
-  <script defer src="/contact-events.js?v=20261210a"></script>
-  <script defer src="/knowledge/knowledge.js?v=20261217i"></script>`;
+${analyticsScriptTag}
+  <script defer src="/contact-events.js?v=${contactEventsVersion}"></script>
+  <script defer src="/knowledge/knowledge.js?v=${knowledgeScriptVersion}"></script>`;
 }
 
 function header(lang = 'he', languageHref = null) {

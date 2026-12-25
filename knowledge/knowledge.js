@@ -177,10 +177,6 @@ const Knowledge = {
       });
     }
     document.querySelectorAll('[data-print-checklist]').forEach(button => button.addEventListener('click', () => window.print()));
-    document.querySelectorAll('[data-knowledge-cta]').forEach(link => link.addEventListener('click', () => {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'knowledge_contact_click', article_id: document.body.dataset.knowledgeArticle || 'index', contact_method: link.dataset.knowledgeCta });
-    }));
   },
   init() { this.initTopicPicker(); this.initJourneys(); this.initMobileMenu(); this.initArticle(); },
 };

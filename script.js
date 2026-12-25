@@ -1,6 +1,6 @@
 /**
  * שי מערכות חכמות — Production Script
- * Modules: Config · State · DataLayer · UI · Form · A11y · Lang
+ * Modules: Config · State · UI · Form · A11y · Lang
  */
 
 'use strict';
@@ -16,7 +16,6 @@ const CONFIG = {
   waMessageHe:  'היי, אשמח לשמוע על השירותים שלכם',
   waMessageEn:  'Hi, I\'d love to hear about your services',
   emailFallback:'shaisystems5@gmail.com',
-  scrollDepthThresholds: [25, 50, 75, 100],
 };
 
 /* ================================================================
@@ -26,118 +25,7 @@ const state = {
   lang:              'he',
   mobileNavOpen:     false,
   a11yPanelOpen:     false,
-  formTouched:       false,
   formSubmitted:     false,
-  formStartTime:     null,
-  scrollDepthFired:  new Set(),  // which thresholds already fired
-  scrollDepth:       0,
-  activeSection:     null,
-};
-
-/* ================================================================
-   3. DATALAYER & GTM
-   ================================================================ */
-window.dataLayer = window.dataLayer || [];
-
-const DL = {
-  push(event, params = {}) {
-    window.dataLayer.push({ event, ...params });
-  },
-
-  pageView() {
-    this.push('page_view', {
-      page_title: document.title,
-      page_lang:  state.lang,
-    });
-  },
-
-  formStart() {
-    if (state.formTouched) return;   // fire only once
-    state.formTouched   = true;
-    state.formStartTime = Date.now();
-    this.push('form_start', { form_name: 'lead_form' });
-  },
-
-  formFieldComplete(fieldName) {
-    this.push('form_field_complete', {
-      form_name:   'lead_form',
-      field_name:  fieldName,
-    });
-  },
-
-  formError(fieldName, errorType) {
-    this.push('form_error', {
-      form_name:  'lead_form',
-      error_field: fieldName,
-      error_type:  errorType,
-    });
-  },
-
-  formSubmitAttempt() {
-    this.push('form_submit_attempt', { form_name: 'lead_form' });
-  },
-
-  generateLead(serviceType, hasEmail, hasMessage) {
-    const fillTimeSec = state.formStartTime
-      ? Math.round((Date.now() - state.formStartTime) / 1000)
-      : null;
-    this.push('generate_lead', {
-      lead_source:           'website_form',
-      service_type:          serviceType,
-      contact_method:        'form',
-      has_email:             hasEmail,
-      has_message:           hasMessage,
-      page_lang:             state.lang,
-      scroll_depth_at_submit: state.scrollDepth,
-      form_fill_time_sec:    fillTimeSec,
-    });
-  },
-
-  formSubmitFail(errorCode) {
-    this.push('form_submit_fail', {
-      form_name:  'lead_form',
-      error_code:  errorCode,
-    });
-  },
-
-  scrollDepthEvent(depthPercent) {
-    this.push('scroll_depth', {
-      depth_percent:   depthPercent,
-      section_visible: state.activeSection,
-    });
-  },
-
-  sectionView(sectionId) {
-    this.push('section_view', { section_id: sectionId });
-  },
-
-  ctaClick(ctaLabel, ctaLocation) {
-    this.push('cta_click', { cta_label: ctaLabel, cta_location: ctaLocation });
-  },
-
-  whatsappClick(clickLocation) {
-    this.push('whatsapp_click', { click_location: clickLocation });
-  },
-
-  phoneClick(clickLocation) {
-    this.push('phone_click', { click_location: clickLocation });
-  },
-
-  langSwitch(fromLang, toLang) {
-    this.push('lang_switch', { from_lang: fromLang, to_lang: toLang });
-  },
-
-  faqOpen(questionIndex, questionText) {
-    this.push('faq_open', {
-      question_index: questionIndex,
-      question_text:  questionText.substring(0, 80),
-    });
-  },
-
-  a11yAction(actionType) {
-    this.push('a11y_action', { action_type: actionType });
-  },
-
 };
 
 /* ================================================================
@@ -210,7 +98,6 @@ const Lang = {
     btnHe.addEventListener('click', () => this.set('he'));
     if (btnEn.tagName === 'A') {
       // English now has a stable, crawlable URL. Let the link navigate normally.
-      btnEn.addEventListener('click', () => DL.langSwitch(state.lang, 'en'));
     } else {
       btnEn.addEventListener('click', () => this.set('en'));
     }
@@ -240,7 +127,6 @@ const Lang = {
     const prev = state.lang;
     if (lang === prev) return;
 
-    DL.langSwitch(prev, lang);
     state.lang = lang;
 
     document.documentElement.lang = lang;
@@ -338,7 +224,6 @@ const FAQ = {
     if (!isOpen) {
       item.classList.add('is-open');
       btn.setAttribute('aria-expanded', 'true');
-      DL.faqOpen(index, btn.querySelector('span')?.textContent || '');
     }
   },
 };
@@ -362,53 +247,6 @@ const SmoothScroll = {
           behavior: 'smooth',
         });
       });
-    });
-  },
-};
-
-/* ================================================================
-   9. SCROLL DEPTH & SECTION OBSERVER
-   ================================================================ */
-const ScrollTracker = {
-  sectionObserver: null,
-
-  init() {
-    // Scroll depth
-    window.addEventListener('scroll', () => this._checkDepth(), { passive: true });
-
-    // Section observer
-    this.sectionObserver = new IntersectionObserver(
-      (entries) => this._onSectionChange(entries),
-      { threshold: 0.4 }
-    );
-    document.querySelectorAll('section[id]').forEach(sec => {
-      this.sectionObserver.observe(sec);
-    });
-  },
-
-  _checkDepth() {
-    const scrolled  = window.scrollY + window.innerHeight;
-    const total     = document.documentElement.scrollHeight;
-    const percent   = Math.round((scrolled / total) * 100);
-    state.scrollDepth = percent;
-
-    CONFIG.scrollDepthThresholds.forEach(threshold => {
-      if (percent >= threshold && !state.scrollDepthFired.has(threshold)) {
-        state.scrollDepthFired.add(threshold);
-        DL.scrollDepthEvent(threshold);
-      }
-    });
-  },
-
-  _onSectionChange(entries) {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        if (id && id !== state.activeSection) {
-          state.activeSection = id;
-          DL.sectionView(id);
-        }
-      }
     });
   },
 };
@@ -438,37 +276,6 @@ const RevealObserver = {
 };
 
 /* ================================================================
-   11. CTA & QUICK CONTACT TRACKING
-   ================================================================ */
-const CtaTracker = {
-  init() {
-    // All buttons/links with data-cta attribute
-    document.querySelectorAll('[data-cta]').forEach(el => {
-      el.addEventListener('click', () => {
-        DL.ctaClick(
-          el.getAttribute('data-cta'),
-          el.getAttribute('data-cta-location') || 'unknown'
-        );
-      });
-    });
-
-    // WhatsApp links
-    document.querySelectorAll('[data-wa]').forEach(el => {
-      el.addEventListener('click', () => {
-        DL.whatsappClick(el.getAttribute('data-wa-location') || 'unknown');
-      });
-    });
-
-    // Phone links
-    document.querySelectorAll('[data-tel]').forEach(el => {
-      el.addEventListener('click', () => {
-        DL.phoneClick(el.getAttribute('data-tel-location') || 'unknown');
-      });
-    });
-  },
-};
-
-/* ================================================================
    12. FORM
    ================================================================ */
 const Form = {
@@ -494,21 +301,12 @@ const Form = {
   },
 
   _bindEvents() {
-    // Track form_start on first focus
-    Object.values(this.fields).forEach(field => {
-      if (!field) return;
-      field.addEventListener('focus', () => DL.formStart(), { once: true });
-    });
-
-    // Per-field blur validation + DataLayer
+    // Per-field blur validation. Shared analytics.js observes field completion.
     ['fname', 'phone', 'email', 'service'].forEach(key => {
       const field = this.fields[key];
       if (!field) return;
       field.addEventListener('blur', () => {
         this._validateField(key);
-        if (field.value.trim()) {
-          DL.formFieldComplete(key);
-        }
       });
       // Save to localStorage on input
       field.addEventListener('input', () => {
@@ -558,7 +356,7 @@ const Form = {
         errEl.textContent = !valid ? (this._errorMessages[state.lang]?.[key] || '') : '';
         errEl.style.display = !valid ? 'block' : 'none';
       }
-      if (!valid) DL.formError(key, 'invalid_value');
+      if (!valid) window.ShaiAnalytics?.formError(this.formEl, key, 'invalid');
       return valid;
     }
 
@@ -574,7 +372,7 @@ const Form = {
         : '';
     }
 
-    if (!valid) DL.formError(key, 'invalid_value');
+    if (!valid) window.ShaiAnalytics?.formError(this.formEl, key, 'invalid');
     return valid;
   },
 
@@ -603,7 +401,7 @@ const Form = {
     if (this.formEl.querySelector('[type="submit"]').disabled) return;
     const deliveryStatus = document.getElementById('form-delivery-status');
     deliveryStatus.textContent = '';
-    DL.formSubmitAttempt();
+    window.ShaiAnalytics?.formSubmitAttempt(this.formEl);
 
     if (!this._validateAll()) return;
 
@@ -632,7 +430,8 @@ const Form = {
         throw new Error(data?.error || `HTTP ${res.status}`);
       }
     } catch (err) {
-      DL.formSubmitFail(err.message);
+      const errorCode = /^HTTP 4/.test(err.message) ? 'http_4xx' : /^HTTP 5/.test(err.message) ? 'http_5xx' : 'network';
+      window.ShaiAnalytics?.formSubmitFail(this.formEl, errorCode);
       this._onError(err.message, formData);
     } finally {
       btn?.classList.remove('is-loading');
@@ -644,11 +443,7 @@ const Form = {
   _onSuccess() {
     state.formSubmitted = true;
 
-    const serviceType = this.fields.service?.value || '';
-    const hasEmail    = !!this.fields.email?.value;
-    const hasMessage  = !!this.fields.message?.value;
-    DL.generateLead(serviceType, hasEmail, hasMessage);
-    window.gtag?.('event', 'generate_lead', { contact_method: 'form', page_lang: state.lang });
+    window.ShaiAnalytics?.generateLead(this.formEl);
 
     // Clear localStorage
     this._clearStorage();
@@ -757,20 +552,17 @@ const A11yWidget = {
   toggleContrast() {
     const on = document.body.classList.toggle('high-contrast');
     localStorage.setItem('a11y_hc', on ? '1' : '0');
-    DL.a11yAction('high_contrast_' + (on ? 'on' : 'off'));
   },
 
   toggleLargeText() {
     const on = document.body.classList.toggle('large-text');
     document.documentElement.classList.toggle('large-text', on);
     localStorage.setItem('a11y_lt', on ? '1' : '0');
-    DL.a11yAction('large_text_' + (on ? 'on' : 'off'));
   },
 
   toggleMotion() {
     const on = document.body.classList.toggle('no-motion');
     localStorage.setItem('a11y_nm', on ? '1' : '0');
-    DL.a11yAction('stop_animations_' + (on ? 'on' : 'off'));
   },
 };
 
@@ -926,9 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
   Lang.init();
   FAQ.init();
   SmoothScroll.init();
-  ScrollTracker.init();
   RevealObserver.init();
-  CtaTracker.init();
   Form.init();
   A11yWidget.init();
   Keyboard.init();
@@ -936,7 +726,4 @@ document.addEventListener('DOMContentLoaded', () => {
   StickyCta.init();
   GalleryCarousel.init();
   ConstructionBubble.init();
-
-  // Page view (after all setup)
-  DL.pageView();
 });

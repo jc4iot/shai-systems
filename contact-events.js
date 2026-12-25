@@ -1,20 +1,5 @@
 'use strict';
 
-// Report contact intent without sending phone numbers, email addresses or message text.
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href]');
-  if (!link) return;
-  const isPhone = link.protocol === 'tel:';
-  const isWhatsApp = link.hostname === 'wa.me';
-  if (isPhone || isWhatsApp) {
-    window.gtag?.('event', isPhone ? 'phone_click' : 'whatsapp_click', {
-      page_lang: document.documentElement.lang,
-      click_location: link.dataset.telLocation || link.dataset.waLocation ||
-        link.closest('section[id]')?.id || link.closest('nav, footer, header, article, aside')?.localName || 'page'
-    });
-  }
-});
-
 const englishForm = document.getElementById('english-lead-form');
 if (englishForm) {
   const status = document.getElementById('english-delivery-status');
@@ -22,6 +7,7 @@ if (englishForm) {
   englishForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
+    window.ShaiAnalytics?.formSubmitAttempt(englishForm);
     submit.disabled = true;
     status.textContent = 'Sending your details…';
     try {
@@ -30,14 +16,18 @@ if (englishForm) {
         headers: { Accept: 'application/json' },
         body: new FormData(englishForm)
       });
-      if (!response.ok) throw new Error('Submission failed');
-    } catch {
+      if (!response.ok) {
+        window.ShaiAnalytics?.formSubmitFail(englishForm, response.status >= 500 ? 'http_5xx' : 'http_4xx');
+        throw new Error('Submission failed');
+      }
+    } catch (error) {
+      if (error.message !== 'Submission failed') window.ShaiAnalytics?.formSubmitFail(englishForm, 'network');
       status.textContent = 'Your details were not sent. Try again, call us or open WhatsApp.';
       submit.disabled = false;
       return;
     }
     englishForm.hidden = true;
     status.textContent = 'Details sent. We will contact you as soon as possible.';
-    window.gtag?.('event', 'generate_lead', { contact_method: 'form', page_lang: 'en' });
+    window.ShaiAnalytics?.generateLead(englishForm);
   });
 }
