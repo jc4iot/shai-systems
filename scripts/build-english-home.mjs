@@ -48,6 +48,8 @@ body = body
   .replaceAll('href="/alarm-systems/"', 'href="/en/alarm-systems/"')
   .replaceAll('href="/smart-home/"', 'href="/en/smart-home/"')
   .replaceAll('href="/intercom/"', 'href="/en/intercom/"')
+  .replaceAll('href="/audio/"', 'href="/en/audio/"')
+  .replaceAll('href="/privacy/"', 'href="/en/privacy/"')
   .replaceAll('href="/" class="nav__logo"', 'href="/en/" class="nav__logo"')
   .replaceAll('href="/" class="footer__logo"', 'href="/en/" class="footer__logo"')
   .replace('<button type="button" class="lang-toggle__btn is-active" id="btn-he" aria-pressed="true" lang="he">עב</button>', '<a href="/" class="lang-toggle__btn" id="btn-he" lang="he" dir="rtl">עברית</a>')
@@ -82,6 +84,7 @@ const attributeTranslations = new Map([
   ['מידע נוסף על התקנת מערכות אזעקה', 'More about alarm system installation'],
   ['מידע נוסף על תכנון והתקנת בית חכם', 'More about smart home planning and installation'],
   ['מידע נוסף על התקנת אינטרקום ובקרת כניסה', 'More about intercom and access control installation'],
+  ['מידע נוסף על תכנון והתקנת מערכות אודיו', 'More about audio system planning and installation'],
   ['אזורי שירות', 'Service areas'],
   ['יתרונות', 'Why work with us'],
   ['בחירת תמונת גלריה', 'Choose a gallery image'],

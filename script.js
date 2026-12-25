@@ -26,7 +26,6 @@ const state = {
   lang:              'he',
   mobileNavOpen:     false,
   a11yPanelOpen:     false,
-  privacyModalOpen:  false,
   formTouched:       false,
   formSubmitted:     false,
   formStartTime:     null,
@@ -779,55 +778,12 @@ const A11yWidget = {
 window.a11y = A11yWidget;
 
 /* ================================================================
-   14. PRIVACY MODAL
-   ================================================================ */
-const PrivacyModal = {
-  overlay: null,
-
-  init() {
-    this.overlay = document.getElementById('privacy-modal');
-    if (!this.overlay) return;
-
-    // Close on backdrop click
-    this.overlay.addEventListener('click', (e) => {
-      if (e.target === this.overlay) this.close();
-    });
-
-    // Close button
-    this.overlay.querySelector('.modal__close')?.addEventListener('click', () => this.close());
-
-    // Trigger links
-    document.querySelectorAll('[data-privacy]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.open();
-      });
-    });
-  },
-
-  open() {
-    state.privacyModalOpen = true;
-    this.overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    // Focus trap: focus close button
-    this.overlay.querySelector('.modal__close')?.focus();
-  },
-
-  close() {
-    state.privacyModalOpen = false;
-    this.overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-  },
-};
-
-/* ================================================================
-   15. KEYBOARD SHORTCUTS
+   14. KEYBOARD SHORTCUTS
    ================================================================ */
 const Keyboard = {
   init() {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (state.privacyModalOpen)  PrivacyModal.close();
         if (state.mobileNavOpen)     MobileNav.close();
         if (state.a11yPanelOpen)     A11yWidget.close();
       }
@@ -975,7 +931,6 @@ document.addEventListener('DOMContentLoaded', () => {
   CtaTracker.init();
   Form.init();
   A11yWidget.init();
-  PrivacyModal.init();
   Keyboard.init();
   NavHighlight.init();
   StickyCta.init();

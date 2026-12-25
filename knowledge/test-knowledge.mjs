@@ -115,7 +115,7 @@ const hebrewHome = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const englishHome = fs.readFileSync(path.join(root, 'en/index.html'), 'utf8');
 check(hebrewHome.includes('class="hero__knowledge-link" href="/knowledge/"'), 'Hebrew home is missing a first-screen knowledge link');
 check(englishHome.includes('class="hero__knowledge-link" href="/en/knowledge/"'), 'English home is missing a first-screen knowledge link');
-check(englishHome.includes('id="en-hamburger"') && englishHome.includes('id="en-mobile-nav"'), 'English home is missing the mobile menu');
+check(englishHome.includes('id="hamburger"') && englishHome.includes('id="mobile-nav"'), 'English home is missing the mobile menu');
 for (const place of ['גוש דן', 'חיפה', 'כפר שמריהו', 'הרצליה', 'פתח תקווה', 'קיסריה', 'Gush Dan', 'Haifa', 'Kfar Shmaryahu', 'Herzliya', 'Petah Tikva', 'Caesarea']) {
   check(!hebrewHome.includes(place), `Project location remains in home gallery copy: ${place}`);
 }

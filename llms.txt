@@ -1,0 +1,49 @@
+# Shai Smart Systems
+
+> Shai Smart Systems plans and installs integrated smart-home, security, networking, intercom and audio systems for homes and businesses in Israel. The main service area is Jerusalem, Beit Shemesh and Gush Etzion. Projects in other areas are considered according to scope and availability.
+
+Base URL: https://shai-systems.com/
+
+The website is available in Hebrew and English. Service pages explain the commercial service. The knowledge centre provides practical planning guidance. Information about equipment suitability depends on the property, infrastructure and selected models.
+
+## Hebrew service pages
+
+- [Home](https://shai-systems.com/): Overview of services, service area, projects and contact options.
+- [Security cameras](https://shai-systems.com/security-cameras/): Planning and installation for homes and businesses.
+- [Alarm systems](https://shai-systems.com/alarm-systems/): Alarm and detection planning based on openings, routines and infrastructure.
+- [Smart home](https://shai-systems.com/smart-home/): Planning lighting, shutters, climate and connected systems.
+- [Intercom and access control](https://shai-systems.com/intercom/): Video intercom, gate and door release, and access control.
+- [Audio and multimedia](https://shai-systems.com/audio/): Whole-home audio, in-ceiling speakers, zones, meeting rooms and business audio.
+- [Networking and communications](https://shai-systems.com/#services): Network infrastructure and Wi-Fi planning are described on the home page.
+
+## English service pages
+
+- [English home](https://shai-systems.com/en/): English overview of services, service area, projects and contact options.
+- [Security camera installation](https://shai-systems.com/en/security-cameras/): Camera planning and installation for homes and businesses.
+- [Alarm system installation](https://shai-systems.com/en/alarm-systems/): Alarm planning for homes and businesses.
+- [Smart home installation](https://shai-systems.com/en/smart-home/): Home automation planning and installation.
+- [Intercom installation](https://shai-systems.com/en/intercom/): Video intercom and access control for doors, gates and buildings.
+- [Audio and multimedia installation](https://shai-systems.com/en/audio/): Multi-room audio, in-ceiling speakers, zones, meeting rooms and business audio.
+- [Networking and communications](https://shai-systems.com/en/#services): Network infrastructure and Wi-Fi planning are described on the English home page.
+
+## Hebrew knowledge centre
+
+- [Knowledge centre](https://shai-systems.com/knowledge/): All Hebrew planning guides.
+- [Camera planning guides](https://shai-systems.com/knowledge/cameras/): Coverage, night images, existing homes and installation quotes.
+- [Alarm planning guides](https://shai-systems.com/knowledge/alarms/): Pets, open windows and alerts when the property is empty.
+- [Smart-home planning guides](https://shai-systems.com/knowledge/smart-home/): Wired or wireless systems and planning scenes with the electrician.
+- [Networking guides](https://shai-systems.com/knowledge/network/): Safe-room Wi-Fi and network outlets for new construction.
+- [Intercom guides](https://shai-systems.com/knowledge/intercom/): Private gates and apartment-building upgrades.
+- [Audio guides](https://shai-systems.com/knowledge/audio/): Home audio, meeting rooms and separate business zones.
+- [Before closing walls and ceilings](https://shai-systems.com/knowledge/before-closing-walls/): Printable planning checklist for construction and renovation.
+
+## English knowledge centre
+
+- [Knowledge centre](https://shai-systems.com/en/knowledge/): All English planning guides.
+- [Camera planning guides](https://shai-systems.com/en/knowledge/cameras/): Coverage, night images, existing homes and installation quotes.
+- [Alarm planning guides](https://shai-systems.com/en/knowledge/alarms/): Pets and alerts from a home in Israel while abroad.
+- [Smart-home planning guides](https://shai-systems.com/en/knowledge/smart-home/): Wired or wireless systems and planning scenes with the electrician.
+- [Networking guides](https://shai-systems.com/en/knowledge/network/): Safe-room Wi-Fi and network outlets for new construction.
+- [Intercom guides](https://shai-systems.com/en/knowledge/intercom/): Private gates and apartment-building upgrades.
+- [Audio guides](https://shai-systems.com/en/knowledge/audio/): Home audio, meeting rooms and separate business zones.
+- [Before closing walls and ceilings](https://shai-systems.com/en/knowledge/before-closing-walls/): Printable planning checklist for construction and renovation.

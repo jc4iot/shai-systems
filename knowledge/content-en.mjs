@@ -4,7 +4,7 @@ export const englishCategories = [
   { id: 'smart-home', path: 'smart-home', name: 'Smart home', description: 'Choose between wired and wireless control, then turn your daily routines into a clear plan for the electrician.', serviceUrl: '/en/smart-home/' },
   { id: 'network', path: 'network', name: 'Home networking and Wi-Fi', description: 'Plan wired outlets and Wi-Fi access points for a new home, or find the cause of weak coverage in an existing one.', serviceUrl: '/en/#services' },
   { id: 'intercom', path: 'intercom', name: 'Intercom and access control', description: 'Plan a new gate intercom or check whether an older building system can be upgraded without replacing every cable.', serviceUrl: '/en/intercom/' },
-  { id: 'audio', path: 'audio', name: 'Audio and multimedia', description: 'Plan speakers, listening zones, volume controls, sources and cabling before the ceiling is closed.', serviceUrl: '/en/#services' },
+  { id: 'audio', path: 'audio', name: 'Audio and multimedia', description: 'Plan speakers, listening zones, volume controls, sources and cabling before the ceiling is closed.', serviceUrl: '/en/audio/' },
 ];
 
 const disclaimer = 'These guides are based on our professional experience and provide general direction. Your property and equipment still need to be checked before a system can be recommended. If you are unsure, contact us before changing any equipment or wiring.';
@@ -192,7 +192,7 @@ export const englishArticles = [
     meta: 'Plan home audio before closing the ceiling, including listening areas, speakers, subwoofer position, volume controls and separate music sources.',
     summary: 'Mark where people will sit and where they want to hear music. Separate volume controls can turn one area down. Playing different music at the same time needs a separate source for each area.',
     aliases: ['home audio before plasterboard', 'speakers in living room and terrace', 'different music in two zones'],
-    hebrewPath: '/knowledge/audio/home-audio/', serviceUrl: '/en/#services', cta: 'Plan the audio layout before closing the ceiling',
+    hebrewPath: '/knowledge/audio/home-audio/', serviceUrl: '/en/audio/', cta: 'Plan the audio layout before closing the ceiling',
     standaloneQuestion: 'If I can change the terrace volume, can I also play a different song there?',
     standaloneAnswer: 'Separate volume control lets you turn the terrace down while the same music plays in both areas. To play different music at the same time, each area needs its own source.',
     body: `
@@ -208,7 +208,7 @@ export const englishArticles = [
     meta: 'Plan a video meeting room around the seating layout, table connections, microphone, screen, camera and existing speakers.',
     summary: 'Start with where people sit. A socket in the middle of the table may not suit the microphone, so identify the connection before choosing the system.',
     aliases: ['zoom microphone for meeting room', 'meeting room audio', 'table socket for microphone'],
-    hebrewPath: '/knowledge/audio/meeting-room/', serviceUrl: '/en/#services', cta: 'Discuss the meeting room layout',
+    hebrewPath: '/knowledge/audio/meeting-room/', serviceUrl: '/en/audio/', cta: 'Discuss the meeting room layout',
     standaloneQuestion: 'There is a socket in the centre of the table. Will it work for a video-call microphone?',
     standaloneAnswer: 'A socket alone does not tell you. Check whether it carries network, telephone, power or another connection, then confirm that it suits the planned microphone and video-meeting system.',
     body: `
@@ -224,7 +224,7 @@ export const englishArticles = [
     meta: 'Plan business audio zones around separate volume controls, music sources, seating, acoustics and outdoor conditions.',
     summary: 'The same music can play inside and outside at different volumes. Different music at the same time needs a separate source for each area, and outdoor speakers must suit the actual conditions.',
     aliases: ['lower music outside', 'music indoors and outdoors business', 'separate audio zone volume'],
-    hebrewPath: '/knowledge/audio/business-zones/', serviceUrl: '/en/#services', cta: 'Plan audio zones for the business',
+    hebrewPath: '/knowledge/audio/business-zones/', serviceUrl: '/en/audio/', cta: 'Plan audio zones for the business',
     standaloneQuestion: 'Can the same song play inside and outside while only the outdoor volume is lowered?',
     standaloneAnswer: 'The same music source can serve the indoor and outdoor areas, with a separate volume control for each one. To play different music at the same time, each area needs its own source.',
     body: `
