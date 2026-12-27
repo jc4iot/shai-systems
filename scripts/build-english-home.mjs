@@ -49,6 +49,10 @@ body = body
   .replaceAll('href="/smart-home/"', 'href="/en/smart-home/"')
   .replaceAll('href="/intercom/"', 'href="/en/intercom/"')
   .replaceAll('href="/audio/"', 'href="/en/audio/"')
+  .replaceAll('href="/network/"', 'href="/en/network/"')
+  .replaceAll('href="tel:0549019815"', 'href="tel:+972549019815"')
+  .replace(/https:\/\/wa\.me\/972549019815(?:\?text=[^"]+)?/g,
+    "https://wa.me/972549019815?text=Hi%2C%20I%27d%20love%20to%20hear%20about%20your%20services")
   .replaceAll('href="/privacy/"', 'href="/en/privacy/"')
   .replaceAll('href="/" class="nav__logo"', 'href="/en/" class="nav__logo"')
   .replaceAll('href="/" class="footer__logo"', 'href="/en/" class="footer__logo"')
@@ -85,6 +89,7 @@ const attributeTranslations = new Map([
   ['מידע נוסף על תכנון והתקנת בית חכם', 'More about smart home planning and installation'],
   ['מידע נוסף על התקנת אינטרקום ובקרת כניסה', 'More about intercom and access control installation'],
   ['מידע נוסף על תכנון והתקנת מערכות אודיו', 'More about audio system planning and installation'],
+  ['מידע נוסף על תקשורת ורשת', 'More about wired networks and Wi-Fi'],
   ['אזורי שירות', 'Service areas'],
   ['יתרונות', 'Why work with us'],
   ['בחירת תמונת גלריה', 'Choose a gallery image'],

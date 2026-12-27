@@ -19,6 +19,38 @@
 
   window.dataLayer = window.dataLayer || [];
 
+
+  const QA_STORAGE_KEY = 'shai_analytics_internal';
+  const QA_ON = '#shai-qa=on';
+  const QA_OFF = '#shai-qa=off';
+
+  function internalTrafficEnabled() {
+    const command = location.hash;
+    if (command === QA_ON || command === QA_OFF) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    try {
+      if (command === QA_ON) localStorage.setItem(QA_STORAGE_KEY, '1');
+      if (command === QA_OFF) localStorage.removeItem(QA_STORAGE_KEY);
+      return localStorage.getItem(QA_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function showInternalTrafficControl(isEnglish) {
+    const notice = document.createElement('p');
+    notice.className = 'container';
+    notice.lang = isEnglish ? 'en' : 'he';
+    notice.append(isEnglish ? 'Internal analytics testing is on. ' : 'סימון תעבורה פנימית מופעל. ');
+    const disable = document.createElement('a');
+    disable.href = QA_OFF;
+    disable.textContent = isEnglish ? 'Turn off internal testing' : 'כיבוי סימון תעבורה פנימית';
+    notice.append(disable);
+    const main = document.querySelector('main') || document.body;
+    main.append(notice);
+  }
+
   function cleanToken(value, fallback = '') {
     const token = String(value || '').toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 80);
     return token || fallback;
@@ -29,7 +61,7 @@
     const isEnglish = parts[0] === 'en' || document.documentElement.lang.toLowerCase().startsWith('en');
     const offset = isEnglish ? 1 : 0;
     const first = parts[offset] || 'home';
-    const services = new Set(['security-cameras', 'alarm-systems', 'smart-home', 'intercom', 'audio']);
+    const services = new Set(['security-cameras', 'alarm-systems', 'smart-home', 'intercom', 'audio', 'network']);
     let pageType = 'page';
     let service = '';
     let category = '';
@@ -169,6 +201,14 @@
 
   function init() {
     const context = pageContext();
+    if (internalTrafficEnabled()) {
+      window.dataLayer.push({ shai_traffic_type: 'internal' });
+      showInternalTrafficControl(context.page_lang === 'en');
+    }
+    // A fragment-only navigation needs a fresh document and Google tag state.
+    window.addEventListener('hashchange', () => {
+      if (location.hash === QA_ON || location.hash === QA_OFF) location.reload();
+    });
     once('page_view', 'page_view', context);
     loadGtm();
 

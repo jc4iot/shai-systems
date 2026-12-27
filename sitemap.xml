@@ -339,4 +339,20 @@
     <changefreq>monthly</changefreq>
   </url>
   <!-- knowledge:end -->
+  <url>
+    <loc>https://shai-systems.com/network/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://shai-systems.com/network/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shai-systems.com/en/network/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shai-systems.com/network/" />
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shai-systems.com/en/network/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://shai-systems.com/network/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shai-systems.com/en/network/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shai-systems.com/network/" />
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
 </urlset>

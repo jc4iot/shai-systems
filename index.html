@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <script defer src="/analytics.js?v=20261224a"></script>
+  <script defer src="/analytics.js?v=20261227a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
@@ -54,8 +54,9 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "LocalBusiness",
         "@id": "https://shai-systems.com/#organization",
+        "sameAs": ["https://www.google.com/maps/place/%D7%A9%D7%99+%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA+%D7%97%D7%9B%D7%9E%D7%95%D7%AA%E2%80%AD/data=!4m2!3m1!1s0x0:0xcfa43529b3366a81"],
         "name": "שי מערכות חכמות",
         "alternateName": "Shai Smart Systems",
         "description": "תכנון והתקנת מצלמות אבטחה, מערכות בית חכם, אזעקות, אינטרקום, תקשורת ואודיו לבתים ולעסקים.",
@@ -115,7 +116,7 @@
           {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/security-cameras/#service","name":"התקנת מצלמות אבטחה","url":"https://shai-systems.com/security-cameras/"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/alarm-systems/#service","name":"התקנת מערכות אזעקה","url":"https://shai-systems.com/alarm-systems/"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/smart-home/#service","name":"תכנון והתקנת בית חכם","url":"https://shai-systems.com/smart-home/"}},
-          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/#network-service","name":"תקשורת ורשת"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/network/#service","name":"תקשורת ורשת"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/intercom/#service","name":"התקנת אינטרקום ובקרת כניסה","url":"https://shai-systems.com/intercom/"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://shai-systems.com/audio/#service","name":"תכנון והתקנת מערכות אודיו","url":"https://shai-systems.com/audio/"}}
         ]
@@ -145,6 +146,7 @@
 
       <ul class="nav__links" role="list">
         <li><a href="#services" data-he="שירותים"      data-en="Services">שירותים</a></li>
+        <li><a href="/network/" data-he="תקשורת ורשת" data-en="Networking">תקשורת ורשת</a></li>
         <li><a href="#why"      data-he="למה אנחנו?"   data-en="Why us?">למה אנחנו?</a></li>
         <li><a href="#gallery"      data-he="פרויקטים"      data-en="Portfolio">פרויקטים</a></li>
         <li><a href="/knowledge/" data-he="מרכז הידע" data-en="Knowledge center">מרכז הידע</a></li>
@@ -185,6 +187,7 @@
 <!-- Mobile nav -->
 <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="תפריט מובייל">
   <a href="#services"     data-he="שירותים"        data-en="Services">שירותים</a>
+  <a href="/network/" data-he="תקשורת ורשת" data-en="Networking">תקשורת ורשת</a>
   <a href="#why"          data-he="למה אנחנו?"     data-en="Why us?">למה אנחנו?</a>
   <a href="#gallery"      data-he="פרויקטים"         data-en="Portfolio">פרויקטים</a>
   <a href="/knowledge/" data-he="מרכז הידע" data-en="Knowledge center">מרכז הידע</a>
@@ -278,7 +281,7 @@
           <span class="service-card__link" data-he="קראו על השירות ←" data-en="View service details →">קראו על השירות ←</span>
         </a>
 
-        <article class="service-card reveal">
+        <a class="service-card reveal" href="/network/" aria-label="מידע נוסף על תקשורת ורשת">
           <div class="service-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
@@ -286,7 +289,8 @@
           </div>
           <h3 class="service-card__name" data-he="תקשורת ורשת" data-en="Networking & infrastructure">תקשורת ורשת</h3>
           <p class="service-card__desc" data-he="תשתיות Cat6/7, תכנון כיסוי Wi-Fi וארונות תקשורת מסודרים." data-en="Cat6/7 infrastructure, Wi-Fi coverage planning and organised communication cabinets.">תשתיות Cat6/7, תכנון כיסוי Wi-Fi וארונות תקשורת מסודרים.</p>
-        </article>
+          <span class="service-card__link" data-he="קראו על השירות ←" data-en="View service details →">קראו על השירות ←</span>
+        </a>
 
         <a class="service-card reveal" href="/intercom/" aria-label="מידע נוסף על התקנת אינטרקום ובקרת כניסה">
           <div class="service-card__icon">
@@ -590,7 +594,7 @@
               <div class="contact-method__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
               <div>
                 <p class="contact-method__label" data-he="טלפון" data-en="Phone">טלפון</p>
-                <p class="contact-method__value" data-he="התקשרו" data-en="Call us">התקשרו</p>
+                <p class="contact-method__value" data-he="התקשרו" data-en="+972-54-901-9815">התקשרו</p>
               </div>
               <span class="contact-method__arrow" aria-hidden="true">←</span>
             </a>
@@ -753,12 +757,13 @@
         <a href="tel:0549019815" class="footer__contact-link"
            data-tel data-tel-location="footer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          <span data-he="התקשרו" data-en="Call us">התקשרו</span>
+          <span data-he="התקשרו" data-en="+972-54-901-9815">התקשרו</span>
         </a>
         <a href="mailto:shaisystems5@gmail.com" class="footer__contact-link">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
           <span data-he="שלחו מייל" data-en="Send an email">שלחו מייל</span>
         </a>
+        <a href="https://www.google.com/maps/place/%D7%A9%D7%99+%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA+%D7%97%D7%9B%D7%9E%D7%95%D7%AA%E2%80%AD/data=!4m2!3m1!1s0x0:0xcfa43529b3366a81" class="footer__contact-link" data-he="הפרופיל שלנו ב־Google Maps" data-en="Find us on Google Maps">הפרופיל שלנו ב־Google Maps</a>
       </div>
 
       <div>
@@ -768,7 +773,7 @@
           <li><a href="/security-cameras/" data-he="מצלמות אבטחה" data-en="Security Cameras">מצלמות אבטחה</a></li>
           <li><a href="/alarm-systems/" data-he="אזעקות וגילוי" data-en="Alarms & Detection">אזעקות וגילוי</a></li>
           <li><a href="/smart-home/" data-he="בית חכם" data-en="Smart Home">בית חכם</a></li>
-          <li><a href="#services" data-he="תקשורת ורשת"         data-en="Networking">תקשורת ורשת</a></li>
+          <li><a href="/network/" data-he="תקשורת ורשת"         data-en="Networking">תקשורת ורשת</a></li>
           <li><a href="/intercom/" data-he="אינטרקום ובקרה" data-en="Intercom & Access">אינטרקום ובקרה</a></li>
           <li><a href="/audio/" data-he="מערכות אודיו" data-en="Audio systems">מערכות אודיו</a></li>
         </ul>
