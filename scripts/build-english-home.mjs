@@ -57,7 +57,8 @@ body = body
   .replaceAll('href="/" class="nav__logo"', 'href="/en/" class="nav__logo"')
   .replaceAll('href="/" class="footer__logo"', 'href="/en/" class="footer__logo"')
   .replace('<button type="button" class="lang-toggle__btn is-active" id="btn-he" aria-pressed="true" lang="he">עב</button>', '<a href="/" class="lang-toggle__btn" id="btn-he" lang="he" dir="rtl">עברית</a>')
-  .replace('<a class="hero__knowledge-link" href="/en/knowledge/">למדריכים במרכז הידע</a>', '<a class="hero__knowledge-link" href="/en/knowledge/">Browse the knowledge centre</a>')
+  .replace('<a class="hero__knowledge-link" href="/en/knowledge/">למדריכים במרכז הידע</a>',
+    '<a class="hero__knowledge-link" href="/en/knowledge/">Browse the knowledge centre</a>\n          <p><a class="hero__knowledge-link" href="/en/property-owners-abroad/" data-cta="property_owners_abroad">Own a property in Israel and live abroad?</a></p>')
   .replace('aria-label="English version"', 'aria-label="English version" aria-current="page"')
   .replace('value="ליד חדש מהאתר - שי מערכות חכמות"', 'value="English lead - Shai Smart Systems"');
 
