@@ -73,8 +73,8 @@ body = body
     'data-en="Tell us what you\'re<br/>planning or want to improve.">Tell us what you\'re<br/>planning or want to improve.</h2>',
   )
   .replace(
-    '<li>ירושלים</li><li>בית שמש</li><li>גוש עציון</li><li>כמעט כל הארץ, לפי הפרויקט</li>',
-    '<li>Jerusalem</li><li>Beit Shemesh</li><li>Gush Etzion</li><li>Most of Israel, depending on the project</li>',
+    '<li>ירושלים</li><li>בית שמש</li><li>גוש עציון</li><li>אזורים נוספים לפי הפרויקט</li>',
+    '<li>Jerusalem</li><li>Beit Shemesh</li><li>Gush Etzion</li><li>Other locations depending on the project</li>',
   );
 
 const attributeTranslations = new Map([
@@ -126,6 +126,9 @@ const altTranslations = new Map([
 for (const [hebrew, english] of altTranslations) {
   body = body.replaceAll(`alt="${hebrew}"`, `alt="${english}"`);
 }
+
+// The English entry in the Hebrew hero is only useful on the Hebrew home.
+body = body.replace(/^.*data-cta="english_home_entry".*\n/m, '');
 
 const englishHtml = `<!DOCTYPE html>\n<html lang="en" dir="ltr">\n${head}\n${body}\n</html>\n`;
 fs.writeFileSync(englishPath, englishHtml);
