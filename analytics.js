@@ -61,7 +61,7 @@
     const isEnglish = parts[0] === 'en' || document.documentElement.lang.toLowerCase().startsWith('en');
     const offset = isEnglish ? 1 : 0;
     const first = parts[offset] || 'home';
-    const services = new Set(['security-cameras', 'alarm-systems', 'smart-home', 'intercom', 'audio', 'network']);
+    const services = new Set(['security-cameras', 'alarm-systems', 'smart-home', 'intercom', 'audio', 'network', 'home-cinema']);
     let pageType = 'page';
     let service = '';
     let category = '';

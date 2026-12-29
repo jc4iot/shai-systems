@@ -1,6 +1,6 @@
 # Shai Smart Systems
 
-> Shai Smart Systems plans and installs integrated smart-home, security, networking, intercom and audio systems for homes and businesses in Israel. The main service area is Jerusalem, Beit Shemesh and Gush Etzion. Projects in other areas are considered according to scope and availability.
+> Shai Smart Systems plans and installs integrated smart-home, security, networking, intercom and audio systems for homes and businesses in Israel, including home cinema for private homes. The main service area is Jerusalem, Beit Shemesh and Gush Etzion. Projects in other areas are considered according to scope and availability.
 
 Base URL: https://shai-systems.com/
 
@@ -13,8 +13,10 @@ The website is available in Hebrew and English. Service pages explain the commer
 - [Alarm systems](https://shai-systems.com/alarm-systems/): Alarm and detection planning based on openings, routines and infrastructure.
 - [Smart home](https://shai-systems.com/smart-home/): Planning lighting, shutters, climate and connected systems.
 - [Intercom and access control](https://shai-systems.com/intercom/): Video intercom, gate and door release, and access control.
-- [Audio and multimedia](https://shai-systems.com/audio/): Whole-home audio, in-ceiling speakers, zones, meeting rooms and business audio.
-- [Networking and communications](https://shai-systems.com/#services): Network infrastructure and Wi-Fi planning are described on the home page.
+- [Home audio](https://shai-systems.com/audio/): Multi-room sound, home cinema, projectors and audio for gardens, terraces and bathrooms, mainly for private homes in Jerusalem and the surrounding area, including Mateh Yehuda.
+- [Home cinema](https://shai-systems.com/home-cinema/): Dedicated cinema rooms, living-room setups, projectors and screens.
+- [Networking and communications](https://shai-systems.com/network/): Wired networks, network outlets, Wi-Fi coverage and network cabinets.
+- [Project planning for contractors and designers](https://shai-systems.com/project-planning/): Coordination of smart-home, security, networking and audio infrastructure before walls and ceilings are closed.
 
 ## English service pages
 
@@ -23,8 +25,10 @@ The website is available in Hebrew and English. Service pages explain the commer
 - [Alarm system installation](https://shai-systems.com/en/alarm-systems/): Alarm planning for homes and businesses.
 - [Smart home installation](https://shai-systems.com/en/smart-home/): Home automation planning and installation.
 - [Intercom installation](https://shai-systems.com/en/intercom/): Video intercom and access control for doors, gates and buildings.
-- [Audio and multimedia installation](https://shai-systems.com/en/audio/): Multi-room audio, in-ceiling speakers, zones, meeting rooms and business audio.
-- [Networking and communications](https://shai-systems.com/en/#services): Network infrastructure and Wi-Fi planning are described on the English home page.
+- [Home audio](https://shai-systems.com/en/audio/): Multi-room sound, home cinema, projectors and audio for gardens, terraces and bathrooms, mainly for private homes in Jerusalem and the surrounding area, including Mateh Yehuda.
+- [Home cinema](https://shai-systems.com/en/home-cinema/): Dedicated cinema rooms, living-room setups, projectors and screens.
+- [Networking and communications](https://shai-systems.com/en/network/): Wired networks, network outlets, Wi-Fi coverage and network cabinets.
+- [Property owners abroad](https://shai-systems.com/en/property-owners-abroad/): Discuss security, networking and smart-home work in English with a contact in Israel who coordinates with the installation team.
 
 ## Hebrew knowledge centre
 
