@@ -49,6 +49,7 @@ body = body
   .replaceAll('href="/smart-home/"', 'href="/en/smart-home/"')
   .replaceAll('href="/intercom/"', 'href="/en/intercom/"')
   .replaceAll('href="/audio/"', 'href="/en/audio/"')
+  .replaceAll('href="/home-cinema/"', 'href="/en/home-cinema/"')
   .replaceAll('href="/network/"', 'href="/en/network/"')
   .replaceAll('href="tel:0549019815"', 'href="tel:+972549019815"')
   .replace(/https:\/\/wa\.me\/972549019815(?:\?text=[^"]+)?/g,
@@ -89,7 +90,7 @@ const attributeTranslations = new Map([
   ['מידע נוסף על התקנת מערכות אזעקה', 'More about alarm system installation'],
   ['מידע נוסף על תכנון והתקנת בית חכם', 'More about smart home planning and installation'],
   ['מידע נוסף על התקנת אינטרקום ובקרת כניסה', 'More about intercom and access control installation'],
-  ['מידע נוסף על תכנון והתקנת מערכות אודיו', 'More about audio system planning and installation'],
+  ['מידע נוסף על אודיו וקולנוע ביתי', 'More about audio and home cinema'],
   ['מידע נוסף על תקשורת ורשת', 'More about wired networks and Wi-Fi'],
   ['אזורי שירות', 'Service areas'],
   ['יתרונות', 'Why work with us'],
