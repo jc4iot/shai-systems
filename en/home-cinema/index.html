@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="stylesheet" href="/style.css?v=20261218d" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shai-systems.com/en/home-cinema/#webpage","url":"https://shai-systems.com/en/home-cinema/","name":"Home Cinema Design & Installation in Jerusalem | Shai Systems","description":"Plan a dedicated home cinema, a setup for your living room, or a projector and screen. We install home cinema systems in Jerusalem and the surrounding area.","inLanguage":"en","isPartOf":{"@id":"https://shai-systems.com/#website"},"mainEntity":{"@id":"https://shai-systems.com/en/home-cinema/#service"},"breadcrumb":{"@id":"https://shai-systems.com/en/home-cinema/#breadcrumb"}},{"@type":"Service","@id":"https://shai-systems.com/en/home-cinema/#service","url":"https://shai-systems.com/en/home-cinema/","name":"Home Cinema Design & Installation in Jerusalem","serviceType":"Home cinema","description":"Plan a dedicated home cinema, a setup for your living room, or a projector and screen. We install home cinema systems in Jerusalem and the surrounding area.","provider":{"@id":"https://shai-systems.com/#organization"},"areaServed":[{"@type":"City","name":"Jerusalem"},{"@type":"AdministrativeArea","name":"Mateh Yehuda"}],"mainEntityOfPage":{"@id":"https://shai-systems.com/en/home-cinema/#webpage"}},{"@type":"BreadcrumbList","@id":"https://shai-systems.com/en/home-cinema/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shai-systems.com/en/"},{"@type":"ListItem","position":2,"name":"Home cinema","item":"https://shai-systems.com/en/home-cinema/"}]}]}</script>
-  <script defer src="/contact-events.js?v=20261224a"></script>
+  <script defer src="/contact-events.js?v=20261229a"></script>
 </head>
 <body class="lang-en service-page">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -31,7 +31,7 @@
     <div class="container"><div class="nav__inner">
       <a href="/en/" class="nav__logo"><img src="/images/logo-light.svg" alt="Shai Smart Systems" class="nav__logo-img" width="120" height="40" /></a>
       <ul class="nav__links" role="list"><li><a href="/en/#services">Services</a></li><li><a href="/en/audio/">Home audio</a></li><li><a href="/en/knowledge/audio/">Audio guides</a></li></ul>
-      <div class="nav__right"><a href="/home-cinema/" class="lang-toggle__btn" lang="he" dir="rtl">עברית</a><a href="/en/#contact" class="btn btn--dark service-nav__back" data-cta="home_cinema_nav_contact">Contact</a></div>
+      <div class="nav__right"><a href="/home-cinema/" class="lang-toggle__btn" lang="he" dir="rtl">עברית</a><a href="#cinema-contact" class="btn btn--dark service-nav__back" data-cta="home_cinema_nav_contact">Contact</a></div>
     </div></div>
   </nav>
   <main id="main-content">
@@ -51,10 +51,43 @@
         <section><h2>Dedicated cinema room</h2><p>Start with the seats and the screen. Those positions help determine where speakers and a subwoofer can go, how to control light and where equipment can be reached for service. If the room is still being built, decide on cable routes and power before the walls close.</p></section>
         <section><h2>Home cinema in the living room</h2><p>Plan around the sofa, daylight and any furniture that needs to stay in place. We look at where the TV or screen can go, where speakers will fit and which cables can be hidden in an existing room.</p></section>
         <section><h2>Projectors and screens</h2><p>Before choosing a projector, check screen size, the distance to the mounting point, ambient light and where the power and video cables will run. These details help determine whether projection suits the room and where the screen and projector can sit.</p></section>
-        <section id="cinema-contact" class="service-cta">
-          <h2>Planning a build or upgrading an existing room?</h2>
-          <p>Send the town, whether it’s a dedicated room or a living room, and the project stage. If you have a layout, give the room dimensions and tell us what equipment you’d like to keep.</p>
-          <div class="service-cta__actions"><a href="/en/#contact" class="btn btn--dark" data-cta="home_cinema_contact">Send project details</a><a href="https://wa.me/972549019815?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20home%20cinema%20project." class="btn btn--outline" data-wa-location="service_cta" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
+        <section id="cinema-contact" class="service-cta" tabindex="-1" aria-labelledby="cinema-contact-title" style="scroll-margin-top:calc(var(--nav-h) + var(--sp-4))">
+          <h2 id="cinema-contact-title">Tell us about your home cinema</h2>
+          <p id="cinema-contact-intro">Leave your name and phone number. If you have plans, tell us the town, room type and project stage.</p>
+          <div class="form-card" style="margin-top:var(--sp-6)">
+            <form id="cinema-lead-form-en" class="form" action="https://formspree.io/f/mbdepngj" method="POST" aria-labelledby="cinema-contact-title" aria-describedby="cinema-contact-intro" data-cinema-lead>
+              <div class="form__field">
+                <label class="form__label" for="cinema-fname">Name <span class="req" aria-hidden="true">*</span></label>
+                <input class="form__input" id="cinema-fname" name="Full Name" type="text" autocomplete="name" required />
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="cinema-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                <input class="form__input" id="cinema-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" pattern="(?:[\s+\(\).\-]*[0-9]){7,}[\s+\(\).\-]*" title="Enter a phone number with at least seven digits" required />
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="cinema-email">Email (optional)</label>
+                <input class="form__input" id="cinema-email" name="Email" type="email" autocomplete="email" dir="ltr" />
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="cinema-message">A few words about the project (optional)</label>
+                <textarea class="form__input" id="cinema-message" name="Project details" rows="4"></textarea>
+              </div>
+              <div class="form__privacy">
+                <input id="cinema-privacy" type="checkbox" name="Consent" required />
+                <label for="cinema-privacy">I have read and agree to the <a href="/en/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</label>
+              </div>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden />
+              <input type="hidden" name="_subject" value="Home cinema inquiry - Shai Smart Systems" />
+              <input type="hidden" name="Service" value="Home cinema" />
+              <button type="submit" class="btn btn--dark btn--full" data-cta="home_cinema_contact">Send inquiry</button>
+              <div class="form__microtrust">We use these details only to respond to your inquiry.</div>
+            </form>
+            <div id="cinema-delivery-status" role="status" tabindex="-1"
+                 data-sending="Sending your inquiry…"
+                 data-failure="Your inquiry was not sent. Try again, call us or message us on WhatsApp."
+                 data-success="Thanks, your inquiry was sent. We’ll get back to you."></div>
+          </div>
+          <div class="service-cta__actions"><a href="https://wa.me/972549019815?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20home%20cinema%20project." class="btn btn--outline" data-wa-location="service_cta" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
         </section>
       </article>
       <aside class="service-sidebar" aria-label="Planning and service area">
